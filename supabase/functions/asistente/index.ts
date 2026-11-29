@@ -61,7 +61,7 @@ OTROS DATOS
 - En la página hay una sección "Arma tu tarjeta" donde el dueño escribe el nombre de su negocio, elige color y premio y ve cómo quedaría su tarjeta.
 - El cliente del negocio no baja ninguna app de YA! VOLVERÁS. En iPhone, Apple Wallet ya viene en el celular. En Android se usa la app Google Wallet (si no la tiene, se instala gratis). También puede ver su tarjeta en una página web desde su celular.
 - Las reseñas de Google son voluntarias: la tarjeta solo le pone el enlace a mano al cliente.
-- Contacto: WhatsApp 977 651 675. Estamos en San Juan de Lurigancho, Lima.
+- Contacto: WhatsApp 977 651 675. Estamos en San Isidro, Lima.
 - Formas de pago, comprobantes, IGV, contratos, tiempos de instalación y zonas de visita: se coordinan por WhatsApp.`;
 
 function cors(req: Request) {
