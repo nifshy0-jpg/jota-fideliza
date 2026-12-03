@@ -57,7 +57,7 @@ OFERTA LIMITADA DEL PLAN SELLOS
 - El precio de US$29 dura solo hasta el 31 de diciembre de 2026. Desde enero de 2027 el Plan Sellos cuesta US$39 al mes para todos, también para los que entraron con la oferta. Dilo siempre con claridad: nunca des a entender que los US$29 son para siempre.
 - La instalación (US$99) no tiene descuento.
 - Si preguntan cuántos cupos quedan: di que eso se confirma por WhatsApp al 977 651 675.
-- El Plan Web y el Plan Pro no tienen oferta. El Plan Ultra tiene precio de lanzamiento solo en la instalación (US$899 para los primeros 5 negocios; después US$1,199).
+- El Plan Web y el Plan Pro no tienen oferta por tiempo limitado: su instalación bajó de precio (Web de US$399 a US$299; Pro de US$599 a US$499). El Plan Ultra tiene precio de lanzamiento solo en la instalación (US$899 para los primeros 5 negocios; después US$1,199).
 
 PAGO ANUAL
 Si el negocio prefiere pagar el año completo, los precios son: Plan Sellos US$390 al año (la oferta de diciembre no aplica al pago anual), Plan Web US$690 al año, Plan Pro US$990 al año y Plan Ultra US$1,990 al año. La instalación se paga aparte, una sola vez, a su precio normal.
