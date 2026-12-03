@@ -614,10 +614,14 @@ footer{padding:26px 0 calc(34px + env(safe-area-inset-bottom));text-align:center
 [data-xmas] .plans .wrap{padding-top:26px}
 @media (max-width:700px){.orn{width:24px}.orn i{width:24px;height:24px}.orn b{width:8px;height:6px}.orn::before{height:calc(var(--h,90px)*.82)}.luces i{width:9px;height:12px}}
 @media (prefers-reduced-motion:reduce){.snow i{animation-duration:38s!important}.orn{animation:none}.luces i{animation:none;opacity:1}}
-.val-wa{position:fixed;z-index:61;left:16px;bottom:calc(98px + env(safe-area-inset-bottom));width:min(320px,calc(100vw - 32px));padding:16px;border-radius:22px;background:#fff;box-shadow:0 0 0 1px var(--line),0 30px 60px -30px rgba(7,58,143,.6)}
-.val-wa p{padding-right:26px;font-size:14.5px;font-weight:600;color:var(--ink)}
-.val-wa a{display:flex;align-items:center;justify-content:center;height:50px;margin-top:12px;border-radius:999px;background:#25D366;color:#062B14;font-family:var(--display);font-weight:700;font-size:16px}
-.val-wa button{position:absolute;right:8px;top:6px;width:32px;height:32px;font-size:21px;line-height:1;color:var(--mute)}
+.vorb{position:fixed;z-index:60;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;height:62px;padding:0 20px 0 7px;border-radius:999px;background:#070B26;color:#fff;font-family:var(--display);font-weight:700;font-size:15.5px;box-shadow:0 0 0 1.5px rgba(140,190,255,.55),0 18px 36px -14px rgba(11,40,140,.9);transition:transform .16s var(--out)}
+.vorb:active{transform:scale(.97)}.vorb:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.vorb i{position:relative;width:48px;height:48px;border-radius:50%;background:conic-gradient(from 0deg,#2F86FF,#5CE1F0,#A855F7,#2F86FF);animation:vorbG 5s linear infinite;box-shadow:0 0 18px 2px rgba(92,160,255,.75)}
+.vorb i::before{content:"";position:absolute;inset:5px;border-radius:50%;background:radial-gradient(circle at 50% 45%,#fff 0%,#9FD0FF 30%,#2A52D8 68%,#0A1146 100%);animation:vorbP 2.4s ease-in-out infinite}
+@keyframes vorbG{to{transform:rotate(360deg)}}
+@keyframes vorbP{50%{transform:scale(.84)}}
+@media (max-width:520px){.vorb span{display:none}.vorb{padding:0 7px}}
+@media (prefers-reduced-motion:reduce){.vorb i{animation-duration:14s}.vorb i::before{animation:none}}
 </style>
 </head>
 <body data-bot="https://ildmschqezgtkoeokcja.supabase.co/functions/v1/asistente">
@@ -1060,29 +1064,24 @@ if(D.fonts&&D.fonts.ready)D.fonts.ready.then(function(){ScrollTrigger.refresh()}
   <div class="val-bt"><button type="button" class="val-si" id="valGo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg>Permitir y hablar</button><button type="button" class="val-no" id="valX">Ahora no</button></div>
   <small>Hasta 3 minutos. No grabamos tu voz; el texto se guarda 30 días.</small>
 </div>
-<div class="val-wa" id="valWa" hidden><button type="button" id="valWaX" aria-label="Cerrar">×</button><p>Listo. Sigue con Jason, ya va todo escrito.</p><a id="valWaA" target="_blank" rel="noopener">Seguir por WhatsApp</a></div>
-<elevenlabs-convai agent-id="agent_0701m8x1bft0fw1az1s3cegr8zz1"></elevenlabs-convai>
+<button type="button" class="vorb" id="vorb" aria-label="Hablar con Valeria, la asistente de voz con inteligencia artificial"><i></i><span>Habla con Valeria</span></button>
 <script>
-addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.src='https://unpkg.com/@elevenlabs/convai-widget-embed';s.async=true;s.type='text/javascript';document.body.appendChild(s)},1200)});
 (function(){
-  var caja=document.getElementById('valHola'),si=document.getElementById('valGo'),no=document.getElementById('valX'),w=document.querySelector('elevenlabs-convai'),ok=false,visto=false,reloj=0;
+  var caja=document.getElementById('valHola'),si=document.getElementById('valGo'),no=document.getElementById('valX'),orb=document.getElementById('vorb'),ok=false,visto=false,reloj=0;
   try{ok=sessionStorage.getItem('yvValeriaOk')==='1';visto=sessionStorage.getItem('yvValeria')==='1'}catch(e){}
-  if(!caja||!w)return;
-  function boton(){var r=w.shadowRoot;if(!r)return null;var b=r.querySelectorAll('button');for(var i=0;i<b.length;i++){if(/hablar/i.test(b[i].textContent||''))return b[i]}return null}
+  if(!caja||!orb)return;
+  /* plan B: si la pantalla nueva no conecta, vuelve el botón de voz anterior */
+  function planB(){if(document.querySelector('elevenlabs-convai'))return;orb.hidden=true;var w=document.createElement('elevenlabs-convai');w.setAttribute('agent-id','agent_0701m8x1bft0fw1az1s3cegr8zz1');document.body.appendChild(w);var s=document.createElement('script');s.src='https://unpkg.com/@elevenlabs/convai-widget-embed';s.async=true;document.body.appendChild(s)}
+  function hablar(){import('/valeria/orbe.js').then(function(m){m.abrir({empezar:true,alFallar:planB})}).catch(planB)}
   function cerrar(){clearTimeout(reloj);if(caja.hidden)return;caja.classList.add('off');setTimeout(function(){caja.hidden=true},450);try{sessionStorage.setItem('yvValeria','1')}catch(e){}}
   function abrir(){caja.hidden=false;requestAnimationFrame(function(){requestAnimationFrame(function(){caja.classList.remove('off')})});clearTimeout(reloj);reloj=setTimeout(cerrar,30000)}
-  var uv=document.getElementById('ultraVoz');if(uv)uv.addEventListener('click',function(){if(ok){var b=boton();if(b)b.click()}else{abrir();si.focus()}});
-  si.addEventListener('click',function(){ok=true;try{sessionStorage.setItem('yvValeriaOk','1')}catch(e){}var b=boton();cerrar();if(b)b.click()});
+  function pedir(){if(ok){hablar()}else{abrir();si.focus()}}
+  si.addEventListener('click',function(){ok=true;try{sessionStorage.setItem('yvValeriaOk','1')}catch(e){}cerrar();hablar()});
   no.addEventListener('click',cerrar);
-  /* Valeria puede mostrar un botón de WhatsApp con el mensaje ya escrito */
-  var pase=document.getElementById('valWa'),paseA=document.getElementById('valWaA');
-  function mostrarWA(p){p=p||{};var t='Hola Jason, hablé con Valeria en yavolveras.com.'+(p.negocio?' Mi negocio: '+p.negocio+'.':'')+(p.plan?' Me recomendó el '+p.plan+'.':'')+(p.resumen?' '+p.resumen:'');paseA.href='https://wa.me/51977651675?text='+encodeURIComponent(t);pase.hidden=false;return 'Botón de WhatsApp mostrado en pantalla'}
-  w.addEventListener('elevenlabs-convai:call',function(e){try{var c=e.detail.config;c.clientTools=Object.assign({},c.clientTools,{mostrar_whatsapp:mostrarWA})}catch(_){}});
-  document.getElementById('valWaX').addEventListener('click',function(){pase.hidden=true});
-  /* si tocan el botón de Valeria sin haber aceptado, primero sale el aviso */
-  w.addEventListener('click',function(e){if(ok)return;e.stopPropagation();e.preventDefault();abrir();si.focus()},true);
+  orb.addEventListener('click',pedir);
+  var uv=document.getElementById('ultraVoz');if(uv)uv.addEventListener('click',pedir);
   var chat=document.getElementById('botBtn');if(chat)chat.addEventListener('click',cerrar);
-  addEventListener('load',function(){if(visto||ok)return;var n=0,t=setInterval(function(){n++;if(boton()){clearInterval(t);abrir()}else if(n>24)clearInterval(t)},500)});
+  addEventListener('load',function(){if(visto||ok)return;setTimeout(abrir,1600)});
 })();
 </script>
 <script>
