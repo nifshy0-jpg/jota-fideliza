@@ -614,6 +614,10 @@ footer{padding:26px 0 calc(34px + env(safe-area-inset-bottom));text-align:center
 [data-xmas] .plans .wrap{padding-top:26px}
 @media (max-width:700px){.orn{width:24px}.orn i{width:24px;height:24px}.orn b{width:8px;height:6px}.orn::before{height:calc(var(--h,90px)*.82)}.luces i{width:9px;height:12px}}
 @media (prefers-reduced-motion:reduce){.snow i{animation-duration:38s!important}.orn{animation:none}.luces i{animation:none;opacity:1}}
+.val-wa{position:fixed;z-index:61;left:16px;bottom:calc(98px + env(safe-area-inset-bottom));width:min(320px,calc(100vw - 32px));padding:16px;border-radius:22px;background:#fff;box-shadow:0 0 0 1px var(--line),0 30px 60px -30px rgba(7,58,143,.6)}
+.val-wa p{padding-right:26px;font-size:14.5px;font-weight:600;color:var(--ink)}
+.val-wa a{display:flex;align-items:center;justify-content:center;height:50px;margin-top:12px;border-radius:999px;background:#25D366;color:#062B14;font-family:var(--display);font-weight:700;font-size:16px}
+.val-wa button{position:absolute;right:8px;top:6px;width:32px;height:32px;font-size:21px;line-height:1;color:var(--mute)}
 </style>
 </head>
 <body data-bot="https://ildmschqezgtkoeokcja.supabase.co/functions/v1/asistente">
@@ -1056,6 +1060,7 @@ if(D.fonts&&D.fonts.ready)D.fonts.ready.then(function(){ScrollTrigger.refresh()}
   <div class="val-bt"><button type="button" class="val-si" id="valGo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg>Permitir y hablar</button><button type="button" class="val-no" id="valX">Ahora no</button></div>
   <small>Hasta 3 minutos. No grabamos tu voz; el texto se guarda 30 días.</small>
 </div>
+<div class="val-wa" id="valWa" hidden><button type="button" id="valWaX" aria-label="Cerrar">×</button><p>Listo. Sigue con Jason, ya va todo escrito.</p><a id="valWaA" target="_blank" rel="noopener">Seguir por WhatsApp</a></div>
 <elevenlabs-convai agent-id="agent_0701m8x1bft0fw1az1s3cegr8zz1"></elevenlabs-convai>
 <script>
 addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.src='https://unpkg.com/@elevenlabs/convai-widget-embed';s.async=true;s.type='text/javascript';document.body.appendChild(s)},1200)});
@@ -1069,6 +1074,11 @@ addEventListener('load',function(){setTimeout(function(){var s=document.createEl
   var uv=document.getElementById('ultraVoz');if(uv)uv.addEventListener('click',function(){if(ok){var b=boton();if(b)b.click()}else{abrir();si.focus()}});
   si.addEventListener('click',function(){ok=true;try{sessionStorage.setItem('yvValeriaOk','1')}catch(e){}var b=boton();cerrar();if(b)b.click()});
   no.addEventListener('click',cerrar);
+  /* Valeria puede mostrar un botón de WhatsApp con el mensaje ya escrito */
+  var pase=document.getElementById('valWa'),paseA=document.getElementById('valWaA');
+  function mostrarWA(p){p=p||{};var t='Hola Jason, hablé con Valeria en yavolveras.com.'+(p.negocio?' Mi negocio: '+p.negocio+'.':'')+(p.plan?' Me recomendó el '+p.plan+'.':'')+(p.resumen?' '+p.resumen:'');paseA.href='https://wa.me/51977651675?text='+encodeURIComponent(t);pase.hidden=false;return 'Botón de WhatsApp mostrado en pantalla'}
+  w.addEventListener('elevenlabs-convai:call',function(e){try{var c=e.detail.config;c.clientTools=Object.assign({},c.clientTools,{mostrar_whatsapp:mostrarWA})}catch(_){}});
+  document.getElementById('valWaX').addEventListener('click',function(){pase.hidden=true});
   /* si tocan el botón de Valeria sin haber aceptado, primero sale el aviso */
   w.addEventListener('click',function(e){if(ok)return;e.stopPropagation();e.preventDefault();abrir();si.focus()},true);
   var chat=document.getElementById('botBtn');if(chat)chat.addEventListener('click',cerrar);
