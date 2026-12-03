@@ -828,5 +828,10 @@ addEventListener('load',function(){ScrollTrigger.refresh()});
 if(D.fonts&&D.fonts.ready)D.fonts.ready.then(function(){ScrollTrigger.refresh()});
 });
 </script>
+<!-- Valeria: asistente de voz con IA (ElevenLabs). Se carga después de la página para no frenarla. -->
+<elevenlabs-convai agent-id="agent_0701m8x1bft0fw1az1s3cegr8zz1"></elevenlabs-convai>
+<script>
+addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.src='https://unpkg.com/@elevenlabs/convai-widget-embed';s.async=true;s.type='text/javascript';document.body.appendChild(s)},1200)});
+</script>
 </body>
 </html>
