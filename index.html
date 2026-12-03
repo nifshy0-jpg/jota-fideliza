@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="es">
 <head>
+<script>if(new Date()<new Date(2027,0,7))document.documentElement.setAttribute('data-xmas','1')</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>YA! VOLVERÁS... · Tarjetas de sellos digitales para tu negocio</title>
@@ -16,10 +17,10 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B5BD3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Arial Black,Arial' font-weight='900' font-size='30' fill='white'%3EYA!%3C/text%3E%3C/svg%3E">
 <script>document.documentElement.className='js';setTimeout(function(){if(!window.__yvOK)document.documentElement.className='static'},3500)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Onest:wght@400;500;600;700&display=swap">
 <style>
 :root{--blue:#0B5BD3;--navy:#073A8F;--deep:#052A66;--ink:#0A1B3D;--mute:#56678A;--soft:#8493B0;--tint:#EEF4FF;--tint2:#DCE8FF;--line:#E3ECFB;--sky:#3D8BFF;
---display:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+--display:'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',sans-serif;--body:'Onest',system-ui,-apple-system,'Segoe UI',sans-serif;
 --out:cubic-bezier(.23,1,.32,1);--arrive:cubic-bezier(.16,1,.3,1);--pad:clamp(18px,4.4vw,40px);--max:1180px}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:90px;overflow-x:hidden}
@@ -407,6 +408,212 @@ footer{padding:26px 0 calc(34px + env(safe-area-inset-bottom));text-align:center
 .static .hero-in{visibility:visible}
 .static .stage{height:auto;min-height:0;overflow:visible}.static .chaps{gap:28px}.static .chap{grid-area:auto}.static .phone-wrap{height:560px;margin-top:20px}.static .phone-area{padding-bottom:34px}
 @media (prefers-reduced-motion:reduce){.scroll-hint i::after{animation:none}.bill-ind,.chap{transition-duration:.01s}}
+/* ---------- frase de cada plan ---------- */
+.plan-for{font-family:var(--display);font-weight:700;font-size:17.5px;line-height:1.28;letter-spacing:-.02em;word-spacing:.07em;color:var(--ink);min-height:2.56em;text-wrap:balance}
+.plan-for em{font-style:normal;color:var(--blue)}
+.plan.top .plan-for{color:#fff}.plan.top .plan-for em{color:#BFD9FF}
+/* ---------- regalo: tarjeta de sellos ---------- */
+.gift{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:center;margin-top:20px;padding:14px;border-radius:18px;background:var(--tint);box-shadow:inset 0 0 0 1px var(--line)}
+.gift i{width:40px;height:40px;border-radius:13px;background:var(--blue);display:grid;place-items:center}
+.gift i svg{width:21px;height:21px;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.gift b{display:block;font-family:var(--display);font-weight:800;font-size:15px;letter-spacing:-.02em;color:var(--ink)}
+.gift span{display:block;margin-top:3px;font-size:13px;line-height:1.4;color:var(--mute)}
+.gift + .no{margin-top:16px}
+.plan.top .gift{background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.26)}
+.plan.top .gift i{background:#fff}.plan.top .gift i svg{stroke:var(--blue)}
+.plan.top .gift b{color:#fff}.plan.top .gift span{color:rgba(255,255,255,.82)}
+.plan.ultra .gift{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(216,180,255,.26)}
+.plan.ultra .gift i{background:linear-gradient(160deg,#C07CFF,#7C2BFF)}
+.plan.ultra .gift b{color:#fff}.plan.ultra .gift span{color:rgba(255,255,255,.78)}
+/* ---------- notas de precios (reemplaza el parrafo largo) ---------- */
+.notes{margin:30px auto 0;display:flex;flex-direction:column;align-items:center;gap:10px}
+.notes-l{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.notes-l li,.cond summary{display:inline-flex;align-items:center;gap:9px;height:36px;padding:0 15px;border-radius:999px;background:var(--tint);box-shadow:inset 0 0 0 1px var(--line);font-size:13.5px;font-weight:600;color:var(--navy);white-space:nowrap}
+.cond{width:100%;max-width:620px;text-align:center}
+.cond summary{cursor:pointer;list-style:none;background:#fff}.cond summary::-webkit-details-marker{display:none}
+.cond summary::after{content:"+";font-family:var(--display);font-weight:800;font-size:17px;line-height:1;color:var(--blue);transition:transform .2s var(--out)}
+.cond[open] summary::after{transform:rotate(45deg)}
+.cond summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.cond ul{margin-top:12px;border-radius:18px;background:var(--tint);padding:4px 16px;text-align:left}
+.cond li{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:12px 0;font-size:13.5px;line-height:1.4;color:var(--mute)}
+.cond li + li{box-shadow:inset 0 1px 0 rgba(11,91,211,.12)}
+.cond li b{font-family:var(--display);font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+@media (max-width:520px){.cond li{grid-template-columns:1fr;gap:2px}}
+/* ---------- plan ultra ---------- */
+.plan.ultra{color:#fff;background:#0E0422;background:linear-gradient(165deg,#1D0A48 0%,#12062E 46%,#0A0319 100%);box-shadow:0 0 0 1px rgba(181,107,255,.36),0 44px 90px -44px rgba(124,43,255,.95)}
+.plan.ultra>*:not(.u-beam):not(.u-bg):not(.plan-glare):not(.best):not(.u-zap){position:relative;z-index:1}
+.u-beam{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:3}
+.u-beam rect{fill:none;stroke:#D8B4FF;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:8 42;animation:uBeam 8s linear infinite;filter:drop-shadow(0 0 5px #B56BFF) drop-shadow(0 0 16px rgba(168,85,247,.9))}
+@keyframes uBeam{to{stroke-dashoffset:-100}}
+.u-bg{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
+.u-bg i{position:absolute;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(168,85,247,.5),rgba(168,85,247,0) 62%);will-change:transform}
+.u-bg i:nth-child(1){left:-200px;top:-230px;animation:uDrift 14s ease-in-out infinite alternate}
+.u-bg i:nth-child(2){right:-240px;bottom:-240px;background:radial-gradient(circle,rgba(96,60,255,.42),rgba(96,60,255,0) 62%);animation:uDrift 18s ease-in-out infinite alternate-reverse}
+@keyframes uDrift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(70px,50px,0) scale(1.18)}}
+.plan.ultra .plan-glare{background:radial-gradient(420px circle at var(--gx,50%) var(--gy,0%),rgba(216,180,255,.16),transparent 60%)}
+.plan.ultra .best{z-index:2;background:#fff;color:#4A12B8}
+.plan.ultra .plan-ico{background:linear-gradient(160deg,#C07CFF,#7C2BFF);box-shadow:0 14px 28px -10px rgba(168,85,247,.95),inset 0 1px 0 rgba(255,255,255,.35)}
+.u-wave{display:flex;align-items:center;gap:3px;height:24px}
+.u-wave i{width:3.5px;height:100%;border-radius:3px;background:#fff;animation:uWave 1.05s ease-in-out infinite}
+.u-wave i:nth-child(1){animation-delay:-.9s}.u-wave i:nth-child(2){animation-delay:-.45s}.u-wave i:nth-child(3){animation-delay:-.15s}.u-wave i:nth-child(4){animation-delay:-.7s}.u-wave i:nth-child(5){animation-delay:-.3s}
+@keyframes uWave{0%,100%{transform:scaleY(.22)}50%{transform:scaleY(1)}}
+@keyframes uDot{from{box-shadow:0 0 0 0 rgba(199,125,255,.75)}to{box-shadow:0 0 0 9px rgba(199,125,255,0)}}
+.plan.ultra h3 em{font-style:normal;color:#C89BFF}
+.plan.ultra .plan-for{color:#fff}.plan.ultra .plan-for em{color:#C89BFF}
+.plan.ultra .pbx-a{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(216,180,255,.24)}
+.plan.ultra .pbx-a .pbx-c{background:rgba(255,255,255,.12);color:#F3E9FF;box-shadow:inset 0 0 0 1px rgba(216,180,255,.34)}
+.pbx-v{display:inline-flex;align-items:center;gap:9px;font-family:var(--display);font-weight:800;font-size:30px;line-height:1;letter-spacing:-.035em;color:#fff;font-variant-numeric:tabular-nums}
+.pbx-v i{width:9px;height:9px;border-radius:50%;background:#C77DFF;animation:uDot 1.8s ease-out infinite}
+.plan.ultra .pbx-n{background:linear-gradient(160deg,#B565FF,#7C2BFF 48%,#4A12B8);box-shadow:0 18px 30px -18px rgba(124,43,255,.95)}
+.plan.ultra .pbx-f{color:#DCC4FF}
+.plan.ultra .box{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(216,180,255,.24)}
+.plan.ultra .row{color:rgba(255,255,255,.88)}.plan.ultra .row b{color:#fff}
+.plan.ultra .row span small{color:rgba(255,255,255,.66)}.plan.ultra .row s{color:rgba(255,255,255,.55)}
+.plan.ultra .inc{box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+.plan.ultra .grp-t{color:#fff}.plan.ultra .grp-t small{background:#A855F7}
+.plan.ultra .feat li i{background:linear-gradient(160deg,#C07CFF,#7C2BFF)}
+.plan.ultra .feat b{color:#fff}.plan.ultra .feat span{color:rgba(255,255,255,.78)}
+.u-all{margin-top:12px;display:flex;flex-wrap:wrap;gap:7px}
+.u-all li{display:inline-flex;align-items:center;min-height:30px;padding:4px 11px;border-radius:999px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(216,180,255,.26);font-size:13px;color:#F3E9FF}
+.urec{margin-top:20px}
+.urec summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;min-height:48px;padding:6px 14px;border-radius:15px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(216,180,255,.28);font-family:var(--display);font-weight:800;font-size:14.5px;letter-spacing:-.02em}
+.urec summary::-webkit-details-marker{display:none}
+.urec summary small{margin-left:auto;font-family:var(--body);font-weight:600;font-size:12.5px;letter-spacing:0;color:#DCC4FF;white-space:nowrap}
+.urec summary::after{content:"+";font-size:19px;line-height:1;color:#C89BFF;transition:transform .2s var(--out)}
+.urec[open] summary::after{transform:rotate(45deg)}
+.urec summary:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.u-rec{margin-top:16px;display:grid;gap:12px}
+.u-rec li{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;border-radius:15px;padding:12px 13px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(216,180,255,.22)}
+.u-rec b{font-family:var(--display);font-weight:800;font-size:15.5px;letter-spacing:-.02em;color:#fff}
+.u-rec b small{display:block;margin-top:3px;font-family:var(--body);font-size:12px;font-weight:600;letter-spacing:0;color:#DCC4FF}
+.u-rec strong{font-family:var(--display);font-weight:800;font-size:19px;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.u-rec .rec{background:linear-gradient(165deg,rgba(192,124,255,.36),rgba(124,43,255,.28));box-shadow:inset 0 0 0 1.5px #B56BFF,0 16px 30px -18px rgba(139,44,245,.95)}
+.u-rec .rec em{position:absolute;left:13px;top:-10px;height:20px;padding:0 9px;border-radius:999px;background:#fff;color:#4A12B8;font-style:normal;font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;display:inline-flex;align-items:center}
+.plan.ultra .btn + .btn{margin-top:10px}
+.btn-ultra{background:linear-gradient(180deg,#B565FF,#7C2BFF);color:#fff;box-shadow:0 16px 32px -14px rgba(139,44,245,1),inset 0 1px 0 rgba(255,255,255,.3)}
+.btn-ultra2{background:rgba(255,255,255,.08);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(216,180,255,.45)}
+@media (hover:hover) and (pointer:fine){.btn-ultra:hover{box-shadow:0 22px 40px -14px rgba(168,85,247,1),inset 0 1px 0 rgba(255,255,255,.3)}.btn-ultra2:hover{background:rgba(255,255,255,.14)}}
+.btn-ultra:focus-visible,.btn-ultra2:focus-visible{outline:3px solid #fff;outline-offset:3px}
+/* ---------- los 4 planes juntos ---------- */
+@media (min-width:700px){#grid{grid-template-columns:repeat(2,1fr);gap:18px;max-width:860px;margin-inline:auto;align-items:stretch}.pbx-h{display:block}}
+@media (min-width:1200px){.plans .wrap{max-width:calc(1400px + var(--pad)*2)}#grid{grid-template-columns:repeat(4,1fr);gap:16px;max-width:none}
+.plan{padding:22px 20px 24px;border-radius:28px}.plan h3{font-size:25px}.price .num{font-size:clamp(50px,4.4vw,62px)}.plan .btn{padding:0 14px;font-size:15px}
+.best,.best.of{right:12px;top:16px;height:24px;padding:0 9px;font-size:9px;letter-spacing:.04em}.row{font-size:14px}.feat li{font-size:14px}}
+@media (prefers-reduced-motion:reduce){.u-beam rect{animation-duration:18s}.u-bg i,.pbx-v i{animation:none}.u-wave i{animation-duration:2.2s}}
+/* ---------- primera pantalla nueva ---------- */
+.hero{background:radial-gradient(95% 70% at 50% 44%,#3384F7 0%,#0B5BD3 46%,#073A8F 100%);padding-bottom:96px}
+.hero::after{content:"";position:absolute;z-index:3;left:0;right:0;bottom:-1px;height:38px;background:#fff;border-radius:38px 38px 0 0}
+.sky{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.sky b{position:absolute;width:62vmax;height:62vmax;border-radius:50%;background:radial-gradient(circle,rgba(120,180,255,.42),rgba(120,180,255,0) 62%);will-change:transform}
+.sky b:nth-of-type(1){left:-24vmax;top:-30vmax;animation:uDrift 16s ease-in-out infinite alternate}
+.sky b:nth-of-type(2){right:-28vmax;bottom:-34vmax;background:radial-gradient(circle,rgba(4,30,82,.55),rgba(4,30,82,0) 62%);animation:uDrift 20s ease-in-out infinite alternate-reverse}
+.sky i{position:absolute;border-radius:50%;background:#fff;opacity:0;animation:hTw 3.4s ease-in-out infinite}
+@keyframes hTw{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:.9;transform:scale(1)}}
+.hero h1{color:#fff;text-wrap:balance}
+.hero h1 em{font-style:normal;color:#BFDCFF}
+.hero-sub{max-width:26em;margin-top:clamp(18px,3vh,30px);font-family:var(--display);font-weight:600;font-size:clamp(17px,2.1vw,21px);line-height:1.35;letter-spacing:-.015em;color:rgba(255,255,255,.92);text-wrap:balance}
+.hero .btn-ghost{background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}
+@media (hover:hover) and (pointer:fine){.hero .btn-ghost:hover{background:rgba(255,255,255,.2)}}
+.hero .btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.scroll-hint{color:rgba(255,255,255,.8);bottom:52px}
+@media (max-height:990px){.scroll-hint{display:none}}
+.scroll-hint i{box-shadow:inset 0 0 0 2px rgba(255,255,255,.6)}.scroll-hint i::after{background:#fff}
+.scene{position:relative;display:grid;place-items:center;margin-top:clamp(14px,2.4vh,26px)}
+.logo-box{margin-top:0;perspective:1000px;width:min(84vw,calc((100svh - 500px)*1.52),640px)}
+@media (min-width:861px){.hero-sub{max-width:36em}}
+.logo-fl{transform-style:preserve-3d;animation:lgFloat 7.5s ease-in-out infinite}
+@keyframes lgFloat{0%,100%{transform:translateY(0) rotateY(-13deg) rotateX(6deg)}50%{transform:translateY(-12px) rotateY(13deg) rotateX(-5deg)}}
+.logo3d{position:relative;transform-style:preserve-3d;will-change:transform}
+.logo3d .logo{display:block;--ls:transparent;--lf:#fff}
+.logo3d .logo.lz{position:absolute;left:0;top:0}
+.logo-sh{left:10%;right:10%;bottom:-9%;height:11%;background:radial-gradient(closest-side,rgba(3,22,66,.55),rgba(3,22,66,0))}
+.fl{position:absolute;z-index:2;perspective:900px;will-change:transform}
+.fl-i{transform-style:preserve-3d;will-change:transform}
+.f-card{left:-41%;top:36%}.f-card .fl-i{animation:fCard 6.5s ease-in-out infinite}
+.f-chat{right:-43%;top:0}.f-chat .fl-i{animation:fChat 7.5s ease-in-out infinite}
+.f-voz{right:-39%;bottom:4%}.f-voz .fl-i{animation:fVoz 5.5s ease-in-out infinite}
+@keyframes fCard{0%,100%{transform:rotateY(28deg) rotateX(10deg) rotateZ(-9deg) translateY(0)}50%{transform:rotateY(19deg) rotateX(5deg) rotateZ(-6deg) translateY(-14px)}}
+@keyframes fChat{0%,100%{transform:rotateY(-24deg) rotateX(7deg) rotateZ(5deg) translateY(0)}50%{transform:rotateY(-16deg) rotateX(3deg) rotateZ(3deg) translateY(-12px)}}
+@keyframes fVoz{0%,100%{transform:rotateY(-20deg) rotateZ(-5deg) translateY(0)}50%{transform:rotateY(-12deg) rotateZ(-3deg) translateY(-10px)}}
+.hc{width:214px;padding:14px 15px 15px;border-radius:20px;background:#fff;color:var(--ink);text-align:left;box-shadow:0 30px 50px -22px rgba(3,22,66,.85),0 0 0 1px rgba(255,255,255,.6)}
+.hc-t{display:flex;align-items:center;justify-content:space-between;font-family:var(--display);font-weight:800;font-size:15px;letter-spacing:-.02em}
+.hc-t span{font-size:13px;color:var(--blue);font-variant-numeric:tabular-nums}
+.hc p{margin-top:3px;font-size:11.5px;color:var(--mute)}
+.hc-s{display:flex;gap:6px;margin-top:11px}
+.hc-s i{position:relative;flex:1;aspect-ratio:1;border-radius:50%;box-shadow:inset 0 0 0 2px #C9DBF7}
+.hc-s i.on{background:var(--blue);box-shadow:none}
+.hc-s i.on::after{content:"";position:absolute;left:34%;top:22%;width:28%;height:46%;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(42deg)}
+.hc-s i.pop{animation:hPop 4.5s var(--out) infinite}
+@keyframes hPop{0%,7%{transform:scale(0)}15%{transform:scale(1.3)}23%,100%{transform:scale(1)}}
+.hc-s i.g{box-shadow:inset 0 0 0 2px #F2B33D;background:#FFF6E0}
+.hc-s i.g::after{content:"";position:absolute;inset:30%;border-radius:3px;background:#F2B33D}
+.hb{display:grid;gap:8px;width:226px;font-size:13.5px;line-height:1.3;text-align:left}
+.hb p{padding:10px 13px;max-width:92%}
+.hb .u{justify-self:end;border-radius:17px 17px 5px 17px;background:rgba(255,255,255,.2);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+.hb .a{border-radius:17px 17px 17px 5px;background:#fff;color:var(--ink);font-weight:600;box-shadow:0 24px 40px -20px rgba(3,22,66,.8)}
+.hv{display:flex;align-items:center;gap:11px;height:54px;padding:0 20px 0 16px;border-radius:999px;background:linear-gradient(180deg,#B565FF,#7C2BFF);color:#fff;white-space:nowrap;box-shadow:0 24px 40px -18px rgba(60,10,140,.95),inset 0 1px 0 rgba(255,255,255,.3)}
+.hv b{font-family:var(--display);font-weight:800;font-size:15px;letter-spacing:-.02em}
+.hv small{font-size:12.5px;color:rgba(255,255,255,.82)}
+@media (max-width:1240px){.fl{zoom:.8}.f-card{left:-31%}.f-chat{right:-32%}.f-voz{right:-29%}}
+@media (max-width:860px){.hero{padding-top:92px}.scene{margin:96px 0 96px}.fl{zoom:.66}.f-card{left:-5%;top:auto;bottom:-50%}.f-chat{right:-3%;top:-41%}.f-voz{right:-3%;bottom:-39%}}
+@media (max-width:640px){.hero{padding-bottom:84px}}
+/* ---------- capa moderna: etiquetas, celular, tarjeta y pasos ---------- */
+.hero h1,.h2,.chap h3{letter-spacing:-.035em}
+.kick{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 13px;border-radius:999px;background:var(--tint);box-shadow:inset 0 0 0 1px var(--line);font-size:11.5px;letter-spacing:.14em}
+.kick::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--blue);animation:kDot 2s ease-out infinite}
+@keyframes kDot{from{box-shadow:0 0 0 0 rgba(11,91,211,.5)}to{box-shadow:0 0 0 8px rgba(11,91,211,0)}}
+.cta .kick{background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}.cta .kick::before{background:#fff;animation:none}
+.stage::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(11,91,211,.2) 1.2px,transparent 1.4px);background-size:26px 26px;-webkit-mask-image:radial-gradient(62% 58% at 50% 64%,#000,transparent 76%);mask-image:radial-gradient(62% 58% at 50% 64%,#000,transparent 76%)}
+.stage::after{content:"";position:absolute;width:72vmax;height:72vmax;right:-26vmax;top:-18vmax;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(61,139,255,.24),rgba(61,139,255,0) 60%);animation:uDrift 16s ease-in-out infinite alternate}
+.stage .wrap{position:relative;z-index:1}
+@media (min-width:860px){.stage::before{-webkit-mask-image:radial-gradient(46% 62% at 74% 52%,#000,transparent 78%);mask-image:radial-gradient(46% 62% at 74% 52%,#000,transparent 78%)}}
+.glow{background:radial-gradient(closest-side,rgba(61,139,255,.5),rgba(61,139,255,0))}
+.ring{box-shadow:none;border:1.5px dashed rgba(11,91,211,.24)}.ring.r2{box-shadow:none;border-color:rgba(11,91,211,.13)}
+.phone{background:linear-gradient(150deg,#34498A 0%,#0A1E4A 38%,#050D26 100%);box-shadow:0 0 0 1.5px #3E5A9C,inset 0 0 0 1px rgba(255,255,255,.24),0 50px 90px -34px rgba(7,58,143,.78),0 22px 36px -20px rgba(5,42,102,.6)}
+.phone::after{content:"";position:absolute;z-index:7;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.2) 0%,rgba(255,255,255,0) 20%,rgba(255,255,255,0) 72%,rgba(255,255,255,.07) 100%)}
+.wp{position:relative;isolation:isolate}
+.wp::before{content:"";position:absolute;z-index:2;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(120% 80% at 0% 0%,rgba(255,255,255,.22),rgba(255,255,255,0) 46%),linear-gradient(180deg,rgba(255,255,255,0) 55%,rgba(0,0,0,.22));box-shadow:inset 0 0 0 .35cqw rgba(255,255,255,.18)}
+.wp::after{content:"";position:absolute;z-index:3;top:-20%;bottom:-20%;left:-90%;width:38%;opacity:0;pointer-events:none;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.28),rgba(255,255,255,0));transform:skewX(-18deg);animation:wpShine 6.5s linear infinite}
+@keyframes wpShine{0%,55%{transform:translateX(0) skewX(-18deg);opacity:0}57%{transform:translateX(0) skewX(-18deg);opacity:1}99%{transform:translateX(620%) skewX(-18deg);opacity:1}100%{transform:translateX(620%) skewX(-18deg);opacity:0}}
+.step{padding:18px 18px 20px;border-radius:26px;background:#fff;box-shadow:0 0 0 1px var(--line),0 30px 60px -44px rgba(7,58,143,.5);transition:transform .35s var(--out),box-shadow .35s var(--out)}
+.steps-line{left:46px;top:46px;bottom:46px}
+.step-n{background:linear-gradient(160deg,#2B7BF0,#0B5BD3 60%,#073A8F);color:#fff;box-shadow:0 14px 26px -12px rgba(11,91,211,.85),inset 0 1px 0 rgba(255,255,255,.3)}
+@media (min-width:860px){.step{padding:32px 22px 30px}.steps-line{left:calc(16.666% + 0px);top:66px;bottom:auto}}
+@media (hover:hover) and (pointer:fine){.step:hover{transform:translateY(-6px);box-shadow:0 0 0 1px var(--tint2),0 40px 70px -40px rgba(7,58,143,.65)}}
+.btn-blue{background:linear-gradient(180deg,#1E72EE,#0B5BD3)}
+@media (prefers-reduced-motion:reduce){.wp::after{animation-duration:14s}.stage::after,.kick::before{animation:none}}
+@media (prefers-reduced-motion:reduce){.logo-fl{animation-duration:15s}.fl-i{animation-duration:13s!important}.sky i,.sky b,.hc-s i.pop{animation:none}.sky i{opacity:.5}}
+
+/* tarjeta de muestra: azul vivo en vez de azul oscuro */
+#pass{--bg:#1766E8;background:linear-gradient(160deg,#2F86FF,#1766E8 46%,#0E4FC9)}
+/* Plan Ultra: morado electrico con brillo que cruza y descargas */
+.u-bg::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-150%;width:46%;opacity:0;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(226,196,255,.3),rgba(255,255,255,0));transform:skewX(-20deg);animation:uShine 6s linear infinite}
+@keyframes uShine{0%,58%{transform:translateX(0) skewX(-20deg);opacity:0}60%{transform:translateX(0) skewX(-20deg);opacity:1}99%{transform:translateX(900%) skewX(-20deg);opacity:1}100%{transform:translateX(900%) skewX(-20deg);opacity:0}}
+.plan.ultra{transition:box-shadow .4s ease}
+.plan.ultra.zapon{box-shadow:0 0 0 1px rgba(216,180,255,.75),0 0 70px 6px rgba(168,85,247,.7),0 44px 90px -44px rgba(124,43,255,.95)}
+.u-zap{position:absolute;left:-30px;top:-30px;width:calc(100% + 60px);height:calc(100% + 60px);pointer-events:none;z-index:4}
+@media (prefers-reduced-motion:reduce){.u-bg::after{animation-duration:14s}}
+
+/* ---------- navidad (se apaga sola el 7 ene 2027) ---------- */
+.xm{display:none}[data-xmas] .xm{display:block}
+.snow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.snow i{position:absolute;top:-4vh;border-radius:50%;background:#fff;opacity:.9;will-change:transform;animation:xSnow linear infinite}
+@keyframes xSnow{from{transform:translate3d(0,-6vh,0)}to{transform:translate3d(var(--dx,20px),112vh,0)}}
+.orn{position:absolute;top:0;z-index:2;width:34px;pointer-events:none;transform-origin:50% 0;animation:xSwing 4.6s ease-in-out infinite alternate}
+.orn::before{content:"";display:block;width:1.5px;height:var(--h,90px);margin:0 auto;background:rgba(255,255,255,.55)}
+.orn b{display:block;width:10px;height:7px;margin:0 auto -2px;border-radius:2px 2px 0 0;background:#F2C14E}
+.orn i{display:block;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.85) 0 9%,var(--c1) 30%,var(--c2) 100%);box-shadow:0 14px 22px -10px rgba(2,14,48,.8)}
+@keyframes xSwing{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.hat{position:absolute;left:-4%;top:46%;width:14.5%;transform:translateZ(10px) rotate(-19deg);pointer-events:none}
+.hat svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 6px 8px rgba(2,14,48,.45))}
+.luces{position:absolute;left:0;right:0;top:0;height:64px;pointer-events:none}
+.luces svg{position:absolute;inset:0;width:100%;height:100%}
+.luces i{position:absolute;width:11px;height:15px;margin:-2px 0 0 -5.5px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:var(--c);box-shadow:0 0 10px 2px var(--c);animation:xLuz 1.8s ease-in-out infinite alternate}
+.luces i::before{content:"";position:absolute;left:3px;top:-4px;width:5px;height:5px;border-radius:1.5px;background:#31406B}
+@keyframes xLuz{from{opacity:.35;box-shadow:0 0 3px 0 var(--c)}to{opacity:1;box-shadow:0 0 12px 3px var(--c)}}
+[data-xmas] .plans .wrap{padding-top:26px}
+@media (max-width:700px){.orn{width:24px}.orn i{width:24px;height:24px}.orn b{width:8px;height:6px}.orn::before{height:calc(var(--h,90px)*.82)}.luces i{width:9px;height:12px}}
+@media (prefers-reduced-motion:reduce){.snow i{animation-duration:38s!important}.orn{animation:none}.luces i{animation:none;opacity:1}}
 </style>
 </head>
 <body data-bot="https://ildmschqezgtkoeokcja.supabase.co/functions/v1/asistente">
@@ -423,14 +630,20 @@ footer{padding:26px 0 calc(34px + env(safe-area-inset-bottom));text-align:center
 
 <main>
 <section class="hero" id="inicio">
-  <div class="blob b1" data-sp=".5" data-mp="26"><i></i></div><div class="blob b2" data-sp=".9" data-mp="-34"><i></i></div><div class="blob b3" data-sp=".3" data-mp="18"><i></i></div><div class="blob b4" data-sp="1.2" data-mp="-46"><i></i></div><div class="blob b5" data-sp="1.5" data-mp="56"><i></i></div>
+  <div class="sky" aria-hidden="true"><b></b><b></b><i style="left:22%;top:58%;width:4px;height:4px;animation-delay:-2.2s"></i><i style="left:71%;top:20%;width:3px;height:3px;animation-delay:-1.2s"></i><i style="left:67%;top:35%;width:3px;height:3px;animation-delay:-0.1s"></i><i style="left:56%;top:16%;width:5px;height:5px;animation-delay:-0.8s"></i><i style="left:57%;top:15%;width:6px;height:6px;animation-delay:-2.8s"></i><i style="left:31%;top:88%;width:3px;height:3px;animation-delay:-2.1s"></i><i style="left:76%;top:82%;width:3px;height:3px;animation-delay:-1.3s"></i><i style="left:8%;top:79%;width:4px;height:4px;animation-delay:-2.9s"></i><i style="left:56%;top:26%;width:4px;height:4px;animation-delay:-1.8s"></i><i style="left:42%;top:79%;width:6px;height:6px;animation-delay:-2.8s"></i><i style="left:16%;top:82%;width:4px;height:4px;animation-delay:-1.9s"></i><i style="left:50%;top:20%;width:4px;height:4px;animation-delay:-1.9s"></i><i style="left:75%;top:15%;width:3px;height:3px;animation-delay:-2.1s"></i><i style="left:90%;top:76%;width:5px;height:5px;animation-delay:-1.5s"></i><i style="left:62%;top:82%;width:4px;height:4px;animation-delay:-3.1s"></i><i style="left:41%;top:39%;width:4px;height:4px;animation-delay:-2.7s"></i><i style="left:13%;top:81%;width:4px;height:4px;animation-delay:-1.0s"></i><i style="left:46%;top:65%;width:5px;height:5px;animation-delay:-1.0s"></i></div>
+  <div class="xm snow" aria-hidden="true"><i style="left:26.9%;width:5px;height:5px;opacity:0.76;--dx:-16px;animation-duration:10.4s;animation-delay:-0.2s"></i><i style="left:48.3%;width:5px;height:5px;opacity:0.81;--dx:-2px;animation-duration:15.9s;animation-delay:-11.4s"></i><i style="left:0.2%;width:6px;height:6px;opacity:0.80;--dx:-4px;animation-duration:12.7s;animation-delay:-6.5s"></i><i style="left:5.9%;width:4px;height:4px;opacity:0.88;--dx:-51px;animation-duration:14.1s;animation-delay:-15.6s"></i><i style="left:40.5%;width:8px;height:8px;opacity:0.89;--dx:-58px;animation-duration:18.2s;animation-delay:-15.6s"></i><i style="left:50.9%;width:8px;height:8px;opacity:0.59;--dx:-6px;animation-duration:18.5s;animation-delay:-2.1s"></i><i style="left:97.1%;width:5px;height:5px;opacity:0.77;--dx:52px;animation-duration:15.2s;animation-delay:-3.1s"></i><i style="left:88.6%;width:8px;height:8px;opacity:0.77;--dx:4px;animation-duration:17.2s;animation-delay:-7.6s"></i><i style="left:66.8%;width:5px;height:5px;opacity:0.74;--dx:17px;animation-duration:12.8s;animation-delay:-0.6s"></i><i style="left:8.3%;width:8px;height:8px;opacity:0.63;--dx:40px;animation-duration:15.6s;animation-delay:-6.8s"></i><i style="left:86.6%;width:5px;height:5px;opacity:0.70;--dx:-21px;animation-duration:10.1s;animation-delay:-4.5s"></i><i style="left:37.1%;width:5px;height:5px;opacity:0.78;--dx:37px;animation-duration:14.0s;animation-delay:-0.5s"></i><i style="left:3.3%;width:5px;height:5px;opacity:0.56;--dx:26px;animation-duration:13.3s;animation-delay:-7.4s"></i><i style="left:10.3%;width:6px;height:6px;opacity:0.77;--dx:-38px;animation-duration:9.8s;animation-delay:-5.2s"></i><i style="left:27.7%;width:5px;height:5px;opacity:0.69;--dx:21px;animation-duration:16.3s;animation-delay:-9.8s"></i><i style="left:20.9%;width:5px;height:5px;opacity:0.66;--dx:0px;animation-duration:16.0s;animation-delay:-16.3s"></i><i style="left:95.6%;width:4px;height:4px;opacity:0.62;--dx:58px;animation-duration:14.5s;animation-delay:-3.5s"></i><i style="left:22.0%;width:8px;height:8px;opacity:0.79;--dx:-26px;animation-duration:18.2s;animation-delay:-15.2s"></i><i style="left:24.2%;width:4px;height:4px;opacity:0.55;--dx:-55px;animation-duration:11.5s;animation-delay:-2.2s"></i><i style="left:99.8%;width:5px;height:5px;opacity:0.75;--dx:-57px;animation-duration:18.3s;animation-delay:-16.8s"></i><i style="left:83.2%;width:8px;height:8px;opacity:0.81;--dx:-31px;animation-duration:16.8s;animation-delay:-9.5s"></i><i style="left:62.7%;width:5px;height:5px;opacity:0.66;--dx:-4px;animation-duration:17.9s;animation-delay:-3.1s"></i><i style="left:61.7%;width:5px;height:5px;opacity:0.57;--dx:-18px;animation-duration:18.4s;animation-delay:-9.8s"></i><i style="left:44.5%;width:8px;height:8px;opacity:0.87;--dx:33px;animation-duration:11.9s;animation-delay:-4.8s"></i><i style="left:0.4%;width:8px;height:8px;opacity:0.56;--dx:11px;animation-duration:17.9s;animation-delay:-8.0s"></i><i style="left:20.0%;width:4px;height:4px;opacity:0.74;--dx:-53px;animation-duration:14.6s;animation-delay:-11.9s"></i><i style="left:76.0%;width:5px;height:5px;opacity:0.72;--dx:15px;animation-duration:9.9s;animation-delay:-7.7s"></i><i style="left:58.0%;width:4px;height:4px;opacity:0.69;--dx:-13px;animation-duration:15.4s;animation-delay:-7.3s"></i><i style="left:1.7%;width:4px;height:4px;opacity:0.83;--dx:55px;animation-duration:9.3s;animation-delay:-0.7s"></i><i style="left:91.1%;width:3px;height:3px;opacity:0.76;--dx:41px;animation-duration:18.3s;animation-delay:-15.1s"></i><i style="left:35.3%;width:8px;height:8px;opacity:0.67;--dx:59px;animation-duration:16.9s;animation-delay:-13.0s"></i><i style="left:62.2%;width:5px;height:5px;opacity:0.60;--dx:8px;animation-duration:15.0s;animation-delay:-12.9s"></i><i style="left:24.6%;width:6px;height:6px;opacity:0.71;--dx:-19px;animation-duration:9.8s;animation-delay:-6.3s"></i><i style="left:9.1%;width:8px;height:8px;opacity:0.67;--dx:29px;animation-duration:10.8s;animation-delay:-12.9s"></i></div><div class="xm orn" aria-hidden="true" style="left:calc(3.5% - 17px);--h:132px;--c1:#FF6B6B;--c2:#C4161C;animation-delay:0.0s"><b></b><i></i></div><div class="xm orn" aria-hidden="true" style="left:calc(8.5% - 17px);--h:86px;--c1:#FFE08A;--c2:#D99A12;animation-delay:-1.6s"><b></b><i></i></div><div class="xm orn" aria-hidden="true" style="left:calc(91.5% - 17px);--h:96px;--c1:#7BE0A2;--c2:#12803F;animation-delay:-0.8s"><b></b><i></i></div><div class="xm orn" aria-hidden="true" style="left:calc(96.5% - 17px);--h:150px;--c1:#FFFFFF;--c2:#B9CCF2;animation-delay:-2.4s"><b></b><i></i></div>
   <div class="wrap"><div class="hero-in">
-    <p class="chip hi"><b>NUEVO</b>Tarjetas de sellos digitales</p>
-    <h1><span class="h1t">Haz que tus clientes</span><span class="sr"> vuelvan con YA! VOLVERÁS...</span></h1>
-    <div class="logo-box" aria-hidden="true"><svg class="logo" viewBox="-6 -6 449.7 288.7"><g class="lg-ch l1" data-cx="144.0" data-by="159.8"><use href="#y0"/></g><g class="lg-ch l1" data-cx="232.5" data-by="159.8"><use href="#y1"/></g><g class="lg-ch l1" data-cx="300.8" data-by="159.8"><use href="#y2"/></g><g class="lg-ch l2" data-cx="19.0" data-by="265.7"><use href="#y3"/></g><g class="lg-ch l2" data-cx="65.0" data-by="266.3"><use href="#y4"/></g><g class="lg-ch l2" data-cx="109.2" data-by="265.7"><use href="#y5"/></g><g class="lg-ch l2" data-cx="150.4" data-by="265.7"><use href="#y6"/></g><g class="lg-ch l2" data-cx="194.2" data-by="265.7"><use href="#y7"/></g><g class="lg-ch l2" data-cx="237.5" data-by="265.7"><use href="#y8"/></g><g class="lg-ch l2" data-cx="282.9" data-by="265.7"><use href="#y9"/></g><g class="lg-ch l2" data-cx="328.6" data-by="266.3"><use href="#y10"/></g><g class="lg-ch l2 dot" data-cx="363.8" data-by="265.6"><use href="#y11"/></g><g class="lg-ch l2 dot" data-cx="389.6" data-by="265.6"><use href="#y12"/></g><g class="lg-ch l2 dot" data-cx="415.4" data-by="265.6"><use href="#y13"/></g></svg><div class="logo-sh"></div></div>
-    <p class="hero-sub hi">Fidelización con <b>tarjetas de sellos digitales</b> en Apple Wallet y Google Wallet. Tus clientes juntan sellos en su celular y <b>vuelven a tu negocio</b>. Te visitamos y lo dejamos instalado con tu marca.</p>
+    <p class="chip hi"><b>NUEVO</b>Ahora con inteligencia artificial</p>
+    <h1><span class="h1t">Haz que tus clientes <em>vuelvan</em></span></h1>
+    <div class="scene" aria-hidden="true">
+      <div class="logo-box"><div class="logo-fl"><div class="logo3d"><svg class="logo" viewBox="-6 -6 449.7 288.7"><g class="lg-ch l1" data-cx="144.0" data-by="159.8"><use href="#y0"/></g><g class="lg-ch l1" data-cx="232.5" data-by="159.8"><use href="#y1"/></g><g class="lg-ch l1" data-cx="300.8" data-by="159.8"><use href="#y2"/></g><g class="lg-ch l2" data-cx="19.0" data-by="265.7"><use href="#y3"/></g><g class="lg-ch l2" data-cx="65.0" data-by="266.3"><use href="#y4"/></g><g class="lg-ch l2" data-cx="109.2" data-by="265.7"><use href="#y5"/></g><g class="lg-ch l2" data-cx="150.4" data-by="265.7"><use href="#y6"/></g><g class="lg-ch l2" data-cx="194.2" data-by="265.7"><use href="#y7"/></g><g class="lg-ch l2" data-cx="237.5" data-by="265.7"><use href="#y8"/></g><g class="lg-ch l2" data-cx="282.9" data-by="265.7"><use href="#y9"/></g><g class="lg-ch l2" data-cx="328.6" data-by="266.3"><use href="#y10"/></g><g class="lg-ch l2 dot" data-cx="363.8" data-by="265.6"><use href="#y11"/></g><g class="lg-ch l2 dot" data-cx="389.6" data-by="265.6"><use href="#y12"/></g><g class="lg-ch l2 dot" data-cx="415.4" data-by="265.6"><use href="#y13"/></g></svg><div class="xm hat" aria-hidden="true"><svg viewBox="0 0 100 90"><path d="M10 70C18 32 44 8 78 10c11 2 17 15 14 31-8-11-18-12-22-4 6 13 10 23 12 33Z" fill="#E0242F"/><path d="M10 70C18 32 44 8 78 10c-22 6-38 26-44 60Z" fill="#B3151F" opacity=".55"/><rect x="3" y="62" width="86" height="21" rx="10.5" fill="#fff"/><circle cx="92" cy="43" r="9.5" fill="#fff"/></svg></div></div></div><div class="logo-sh"></div></div>
+      <div class="fl f-card" data-mp="-40"><div class="fl-i"><div class="hc"><div class="hc-t"><b>Tu Negocio</b><span>5/6</span></div><p>Tu premio al juntar 6 sellos</p><div class="hc-s"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on pop"></i><i class="g"></i></div></div></div></div>
+      <div class="fl f-chat" data-mp="48"><div class="fl-i"><div class="hb"><p class="u">¿Tienen cita para hoy?</p><p class="a">Sí, a las 4 p. m. ¿Te la separo?</p></div></div></div>
+      <div class="fl f-voz" data-mp="30"><div class="fl-i"><div class="hv"><span class="u-wave"><i></i><i></i><i></i><i></i><i></i></span><b>Valeria</b><small>hablando…</small></div></div></div>
+    </div>
+    <p class="hero-sub hi">Sellos digitales, página web e inteligencia artificial para tu negocio.</p>
     <div class="hero-cta hi">
-      <a class="btn btn-blue mag" href="https://wa.me/51977651675?text=Hola,%20quiero%20info%20de%20YA!%20VOLVER%C3%81S" target="_blank" rel="noopener"><svg aria-hidden="true" fill="currentColor"><use href="#i-wa"/></svg>Escríbenos por WhatsApp</a>
+      <a class="btn btn-white mag" href="https://wa.me/51977651675?text=Hola,%20quiero%20info%20de%20YA!%20VOLVER%C3%81S" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
       <a class="btn btn-ghost mag" href="#planes">Ver planes y precios</a>
     </div>
   </div></div>
@@ -522,7 +735,7 @@ footer{padding:26px 0 calc(34px + env(safe-area-inset-bottom));text-align:center
   </div>
 </section>
 
-<section class="sec plans" id="planes">
+<section class="sec plans" id="planes"><div class="xm luces" aria-hidden="true"><svg viewBox="0 0 100 64" preserveAspectRatio="none"><path d="M0 8 Q10.0 70 20.0 8 Q30.0 70 40.0 8 Q50.0 70 60.0 8 Q70.0 70 80.0 8 Q90.0 70 100.0 8" fill="none" stroke="#31406B" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg><i style="left:2.27%;top:18px;--c:#FF4D4D;animation-delay:-0.00s"></i><i style="left:6.82%;top:34px;--c:#FFC83D;animation-delay:-0.37s"></i><i style="left:11.36%;top:37px;--c:#35D07F;animation-delay:-0.74s"></i><i style="left:15.91%;top:26px;--c:#4DA3FF;animation-delay:-1.11s"></i><i style="left:20.45%;top:10px;--c:#FFFFFF;animation-delay:-1.48s"></i><i style="left:25.00%;top:29px;--c:#FF4D4D;animation-delay:-0.05s"></i><i style="left:29.55%;top:38px;--c:#FFC83D;animation-delay:-0.42s"></i><i style="left:34.09%;top:32px;--c:#35D07F;animation-delay:-0.79s"></i><i style="left:38.64%;top:14px;--c:#4DA3FF;animation-delay:-1.16s"></i><i style="left:43.18%;top:22px;--c:#FFFFFF;animation-delay:-1.53s"></i><i style="left:47.73%;top:36px;--c:#FF4D4D;animation-delay:-0.10s"></i><i style="left:52.27%;top:36px;--c:#FFC83D;animation-delay:-0.47s"></i><i style="left:56.82%;top:22px;--c:#35D07F;animation-delay:-0.84s"></i><i style="left:61.36%;top:14px;--c:#4DA3FF;animation-delay:-1.21s"></i><i style="left:65.91%;top:32px;--c:#FFFFFF;animation-delay:-1.58s"></i><i style="left:70.45%;top:38px;--c:#FF4D4D;animation-delay:-0.15s"></i><i style="left:75.00%;top:29px;--c:#FFC83D;animation-delay:-0.52s"></i><i style="left:79.55%;top:10px;--c:#35D07F;animation-delay:-0.89s"></i><i style="left:84.09%;top:26px;--c:#4DA3FF;animation-delay:-1.26s"></i><i style="left:88.64%;top:37px;--c:#FFFFFF;animation-delay:-1.63s"></i><i style="left:93.18%;top:34px;--c:#FF4D4D;animation-delay:-0.20s"></i><i style="left:97.73%;top:18px;--c:#FFC83D;animation-delay:-0.57s"></i></div>
   <div class="wrap">
     <div class="sec-head">
       <p class="kick rv">Planes y precios</p>
@@ -532,8 +745,8 @@ footer{padding:26px 0 calc(34px + env(safe-area-inset-bottom));text-align:center
     <div class="bill-box rv">
       <div class="bill" id="bill" role="group" aria-label="Forma de pago"><span class="bill-ind"></span><button type="button" id="bM" aria-pressed="true">Pago mensual</button><button type="button" id="bA" aria-pressed="false">Pago anual</button></div>
           </div>
-    <div class="grid" id="grid"><article class="plan" data-m="29" data-y="390" data-i="99"><span class="plan-glare"></span><span class="best of mo">Oferta hasta 31 dic · 10 cupos</span><div class="plan-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="3"/><circle cx="8.5" cy="12" r="1.6"/><circle cx="15.5" cy="12" r="1.6"/></svg></div><h3>Plan Sellos</h3><p class="plan-for">Para cualquier negocio que quiere que sus clientes vuelvan.</p><div class="pbx"><div class="pbx-a mo"><span class="pbx-c">Antes</span><s class="pbx-o" aria-label="Antes US$59 al mes">US$59</s></div><div class="pbx-n"><span class="pbx-c mo">Ahora</span><p class="price"><span class="cur">US$</span><span class="num" data-k="main">29</span><span class="side"><span class="per" data-k="per">/mes</span></span></p></div><p class="pbx-f mo">Hasta el 31 de diciembre. Desde enero: US$39 al mes.</p></div><div class="box"><div class="row"><span>Instalación<small>Pago único</small></span><b data-k="inst">US$99</b></div></div><div class="inc"><div class="grp"><p class="grp-t">Tarjeta de sellos</p><ul class="feat"><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><div><b>Tarjeta en Apple Wallet y Google Wallet</b><span>Tus clientes la llevan en su celular, sin tarjetas de papel.</span></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><div><b>Avisos al celular del cliente</b><span>Le llega un aviso cuando gana un sello o un premio.</span></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><div><b>Enlace a tus reseñas de Google</b><span>Desde la tarjeta, tu cliente llega directo a dejarte su reseña.</span></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><div><b>Panel del dueño</b><span>Ves a tus clientes, sus sellos y sus premios.</span></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><div><b>Código QR y afiche para tu local</b><span>Tu cliente escanea el QR y se inscribe desde su celular.</span></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><div><b>Cuentas para tu personal y capacitación</b><span>Una cuenta para cada trabajador y les enseñamos a usarlo.</span></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><div><b>Instalación en persona con tu marca</b><span>Vamos a tu local y lo dejamos funcionando con tu logo y tus colores.</span></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><div><b>Soporte por WhatsApp</b><span>Te ayudamos cuando tengas una duda o algo falle.</span></div></li></ul></div><ul class="no"><li><i></i><span>Página web de tu negocio: no incluida</span></li><li><i></i><span>Chatbot con IA 24/7: no incluido</span></li></ul></div><a class="btn btn-soft mag" href="https://wa.me/51977651675?text=Hola,%20quiero%20info%20del%20Plan%20Sellos%20de%20YA!%20VOLVER%C3%81S" target="_blank" rel="noopener">Quiero el Plan Sellos</a></article><article class="plan" data-m="69" data-i="399"><span class="plan-glare"></span><div class="plan-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.9 5.2 3.9 8.5s-1.3 6.1-3.9 8.5c-2.6-2.4-3.9-5.2-3.9-8.5S9.400 5.900 12 3.500Z"/></svg></div><h3>Plan Web</h3><p class="plan-for">Tu tarjeta de sellos y, además, la página web de tu negocio.</p><div class="pbx"><div class="pbx-a mo"><span class="pbx-c">Antes</span><s class="pbx-o" aria-label="Antes US$89 al mes">US$89</s></div><div class="pbx-n"><span class="pbx-c mo">Ahora</span><p class="price"><span class="cur">US$</span><span class="num" data-k="main">69</span><span class="side"><span class="per" data-k="per">/mes</span></span></p></div><p class="pbx-f pbx-h mo" aria-hidden="true">Hasta el 31 de diciembre. Desde enero: US$39 al mes.</p></div><div class="box"><div class="row"><span>Instalación<small>Pago único</small></span><b data-k="inst">US$399</b></div></div><div class="inc"><div class="grp"><p class="grp-t">Tarjeta de sellos</p><ul class="feat"><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><div><b>Tarjeta en Apple Wallet y Google Wallet</b><span>Tus clientes la llevan en su celular, sin tarjetas de papel.</span></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><div><b>Avisos al celular del cliente</b><span>Le llega un aviso cuando gana un sello o un premio.</span></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><div><b>Enlace a tus reseñas de Google</b><span>Desde la tarjeta, tu cliente llega directo a dejarte su reseña.</span></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><div><b>Panel del dueño</b><span>Ves a tus clientes, sus sellos y sus premios.</span></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><div><b>Código QR y afiche para tu local</b><span>Tu cliente escanea el QR y se inscribe desde su celular.</span></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><div><b>Cuentas para tu personal y capacitación</b><span>Una cuenta para cada trabajador y les enseñamos a usarlo.</span></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><div><b>Instalación en persona con tu marca</b><span>Vamos a tu local y lo dejamos funcionando con tu logo y tus colores.</span></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><div><b>Soporte por WhatsApp</b><span>Te ayudamos cuando tengas una duda o algo falle.</span></div></li></ul></div><div class="grp"><p class="grp-t">Página web de tu negocio<small>Además</small></p><ul class="feat"><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><div><b>Dominio propio (.com)</b><span>El nombre de tu página va incluido.</span></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><div><b>Hosting y mantenimiento</b><span>Tu página queda en línea y nosotros la mantenemos.</span></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><div><b>Botón de WhatsApp, mapa y horarios</b><span>Tus clientes te escriben y te ubican fácil.</span></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><div><b>Carta o servicios con fotos</b><span>Lo que ofreces, con fotos y precios.</span></div></li></ul></div><ul class="no"><li><i></i><span>Chatbot con IA 24/7: no incluido</span></li></ul></div><a class="btn btn-soft mag" href="https://wa.me/51977651675?text=Hola,%20quiero%20info%20del%20Plan%20Web%20de%20YA!%20VOLVER%C3%81S" target="_blank" rel="noopener">Quiero el Plan Web</a></article><article class="plan top" data-m="99" data-i="599"><span class="plan-glare"></span><span class="best">El más completo</span><div class="plan-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4.500 11.700 9.300 16.500 11 11.700 12.700 10 17.500 8.300 12.700 3.500 11 8.300 9.300ZM18 14.500l.9 2.100 2.100.9-2.100.9-.9 2.100-.9-2.100-2.100-.9 2.100-.9ZM17.500 3.500l.7 1.800 1.800.7-1.800.7-.7 1.800-.7-1.800-1.800-.7 1.800-.7Z"/></svg></div><h3>Plan Total</h3><p class="plan-for">Todo incluido: tarjeta de sellos, página web y un chatbot que atiende 24/7.</p><div class="pbx"><div class="pbx-a mo"><span class="pbx-c">Antes</span><s class="pbx-o" aria-label="Antes US$129 al mes">US$129</s></div><div class="pbx-n"><span class="pbx-c mo">Ahora</span><p class="price"><span class="cur">US$</span><span class="num" data-k="main">99</span><span class="side"><span class="per" data-k="per">/mes</span></span></p></div><p class="pbx-f pbx-h mo" aria-hidden="true">Hasta el 31 de diciembre. Desde enero: US$39 al mes.</p></div><div class="box"><div class="row"><span>Instalación<small>Pago único</small></span><b data-k="inst">US$599</b></div></div><div class="inc"><div class="grp"><p class="grp-t">Tarjeta de sellos</p><ul class="feat"><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><div><b>Tarjeta en Apple Wallet y Google Wallet</b><span>Tus clientes la llevan en su celular, sin tarjetas de papel.</span></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><div><b>Avisos al celular del cliente</b><span>Le llega un aviso cuando gana un sello o un premio.</span></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><div><b>Enlace a tus reseñas de Google</b><span>Desde la tarjeta, tu cliente llega directo a dejarte su reseña.</span></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><div><b>Panel del dueño</b><span>Ves a tus clientes, sus sellos y sus premios.</span></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><div><b>Código QR y afiche para tu local</b><span>Tu cliente escanea el QR y se inscribe desde su celular.</span></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><div><b>Cuentas para tu personal y capacitación</b><span>Una cuenta para cada trabajador y les enseñamos a usarlo.</span></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><div><b>Instalación en persona con tu marca</b><span>Vamos a tu local y lo dejamos funcionando con tu logo y tus colores.</span></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><div><b>Soporte por WhatsApp</b><span>Te ayudamos cuando tengas una duda o algo falle.</span></div></li></ul></div><div class="grp"><p class="grp-t">Página web de tu negocio</p><ul class="feat"><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><div><b>Dominio propio (.com)</b><span>El nombre de tu página va incluido.</span></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><div><b>Hosting y mantenimiento</b><span>Tu página queda en línea y nosotros la mantenemos.</span></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><div><b>Botón de WhatsApp, mapa y horarios</b><span>Tus clientes te escriben y te ubican fácil.</span></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><div><b>Carta o servicios con fotos</b><span>Lo que ofreces, con fotos y precios.</span></div></li></ul></div><div class="grp"><p class="grp-t">Chatbot con IA 24/7<small>Además</small></p><ul class="feat"><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><div><b>Chatbot con IA en la web de tu negocio</b><span>Responde a tus clientes dentro de tu página.</span></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><div><b>Atiende las 24 horas, los 7 días</b><span>También cuando tu local está cerrado.</span></div></li></ul></div></div><a class="btn btn-white mag" href="https://wa.me/51977651675?text=Hola,%20quiero%20info%20del%20Plan%20Total%20de%20YA!%20VOLVER%C3%81S" target="_blank" rel="noopener">Quiero el Plan Total</a></article></div>
-    <p class="fine rv">Precios en dólares americanos (US$). La instalación se paga una sola vez. Oferta del Plan Sellos: US$29 al mes hasta el 31 de diciembre de 2026, para los primeros 10 negocios que contraten. Desde enero de 2027, US$39 al mes.</p>
+    <div class="grid" id="grid"><article class="plan" data-m="29" data-y="390" data-i="99"><span class="plan-glare"></span><span class="best of mo">Oferta hasta 31 dic · 10 cupos</span><div class="plan-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="3"/><circle cx="8.5" cy="12" r="1.6"/><circle cx="15.5" cy="12" r="1.6"/></svg></div><h3>Plan Sellos</h3><p class="plan-for">Haz que tus clientes <em>vuelvan</em> una y otra vez.</p><div class="pbx"><div class="pbx-a mo"><span class="pbx-c">Antes</span><s class="pbx-o" aria-label="Antes US$59 al mes">US$59</s></div><div class="pbx-n"><span class="pbx-c mo">Ahora</span><p class="price"><span class="cur">US$</span><span class="num" data-k="main">29</span><span class="side"><span class="per" data-k="per">/mes</span></span></p></div><p class="pbx-f mo">Hasta el 31 de diciembre. Desde enero: US$39 al mes.</p></div><div class="box"><div class="row"><span>Instalación<small>Pago único</small></span><b data-k="inst">US$99</b></div></div><div class="inc"><div class="grp"><p class="grp-t">Tarjeta de sellos</p><ul class="feat"><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><div><b>Tarjeta en Apple Wallet y Google Wallet</b><span>Tus clientes la llevan en su celular, sin tarjetas de papel.</span></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><div><b>Avisos al celular del cliente</b><span>Le llega un aviso cuando gana un sello o un premio.</span></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><div><b>Enlace a tus reseñas de Google</b><span>Desde la tarjeta, tu cliente llega directo a dejarte su reseña.</span></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><div><b>Panel del dueño</b><span>Ves a tus clientes, sus sellos y sus premios.</span></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><div><b>Código QR y afiche para tu local</b><span>Tu cliente escanea el QR y se inscribe desde su celular.</span></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><div><b>Cuentas para tu personal y capacitación</b><span>Una cuenta para cada trabajador y les enseñamos a usarlo.</span></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><div><b>Instalación en persona con tu marca</b><span>Vamos a tu local y lo dejamos funcionando con tu logo y tus colores.</span></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><div><b>Soporte por WhatsApp</b><span>Te ayudamos cuando tengas una duda o algo falle.</span></div></li></ul></div><ul class="no"><li><i></i><span>Página web de tu negocio: no incluida</span></li><li><i></i><span>Chatbot con IA 24/7: no incluido</span></li></ul></div><a class="btn btn-soft mag" href="https://wa.me/51977651675?text=Hola,%20quiero%20info%20del%20Plan%20Sellos%20de%20YA!%20VOLVER%C3%81S" target="_blank" rel="noopener">Quiero el Plan Sellos</a></article><article class="plan" data-m="69" data-i="399"><span class="plan-glare"></span><div class="plan-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.9 5.2 3.9 8.5s-1.3 6.1-3.9 8.5c-2.6-2.4-3.9-5.2-3.9-8.5S9.400 5.900 12 3.500Z"/></svg></div><h3>Plan Web</h3><p class="plan-for">Pon tu negocio <em>en internet</em> y haz que vuelvan.</p><div class="pbx"><div class="pbx-a mo"><span class="pbx-c">Antes</span><s class="pbx-o" aria-label="Antes US$89 al mes">US$89</s></div><div class="pbx-n"><span class="pbx-c mo">Ahora</span><p class="price"><span class="cur">US$</span><span class="num" data-k="main">69</span><span class="side"><span class="per" data-k="per">/mes</span></span></p></div><p class="pbx-f pbx-h mo" aria-hidden="true">Hasta el 31 de diciembre. Desde enero: US$39 al mes.</p></div><div class="box"><div class="row"><span>Instalación<small>Pago único</small></span><b data-k="inst">US$399</b></div></div><div class="inc"><div class="grp"><p class="grp-t">Página web de tu negocio</p><ul class="feat"><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><div><b>Dominio propio (.com)</b><span>El nombre de tu página va incluido.</span></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><div><b>Hosting y mantenimiento</b><span>Tu página queda en línea y nosotros la mantenemos.</span></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><div><b>Botón de WhatsApp, mapa y horarios</b><span>Tus clientes te escriben y te ubican fácil.</span></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><div><b>Carta o servicios con fotos</b><span>Lo que ofreces, con fotos y precios.</span></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><div><b>Instalación en persona con tu marca</b><span>Vamos a tu local y lo dejamos funcionando con tu logo y tus colores.</span></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><div><b>Soporte por WhatsApp</b><span>Te ayudamos cuando tengas una duda o algo falle.</span></div></li></ul></div><div class="gift"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M3 9h18M12 9v11M12 9C10.5 5.5 6.5 5.5 7 9M12 9c1.5-3.5 5.5-3.5 5 0"/></svg></i><div><b>De regalo: tu tarjeta de sellos</b><span>Lista en Apple y Google Wallet, sin costo extra.</span></div></div><ul class="no"><li><i></i><span>Chatbot con IA 24/7: no incluido</span></li></ul></div><a class="btn btn-soft mag" href="https://wa.me/51977651675?text=Hola,%20quiero%20info%20del%20Plan%20Web%20de%20YA!%20VOLVER%C3%81S" target="_blank" rel="noopener">Quiero el Plan Web</a></article><article class="plan top" data-m="99" data-i="599"><span class="plan-glare"></span><span class="best">Recomendado</span><div class="plan-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4.500 11.700 9.300 16.500 11 11.700 12.700 10 17.500 8.300 12.700 3.500 11 8.300 9.300ZM18 14.500l.9 2.100 2.100.9-2.100.9-.9 2.100-.9-2.100-2.100-.9 2.100-.9ZM17.500 3.500l.7 1.800 1.800.7-1.800.7-.7 1.800-.7-1.800-1.800-.7 1.800-.7Z"/></svg></div><h3>Plan Pro</h3><p class="plan-for">Tu negocio <em>atiende solo</em>, de día y de noche.</p><div class="pbx"><div class="pbx-a mo"><span class="pbx-c">Antes</span><s class="pbx-o" aria-label="Antes US$129 al mes">US$129</s></div><div class="pbx-n"><span class="pbx-c mo">Ahora</span><p class="price"><span class="cur">US$</span><span class="num" data-k="main">99</span><span class="side"><span class="per" data-k="per">/mes</span></span></p></div><p class="pbx-f pbx-h mo" aria-hidden="true">Hasta el 31 de diciembre. Desde enero: US$39 al mes.</p></div><div class="box"><div class="row"><span>Instalación<small>Pago único</small></span><b data-k="inst">US$599</b></div></div><div class="inc"><div class="grp"><p class="grp-t">Página web de tu negocio</p><ul class="feat"><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><div><b>Dominio propio (.com)</b><span>El nombre de tu página va incluido.</span></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><div><b>Hosting y mantenimiento</b><span>Tu página queda en línea y nosotros la mantenemos.</span></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><div><b>Botón de WhatsApp, mapa y horarios</b><span>Tus clientes te escriben y te ubican fácil.</span></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><div><b>Carta o servicios con fotos</b><span>Lo que ofreces, con fotos y precios.</span></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><div><b>Instalación en persona con tu marca</b><span>Vamos a tu local y lo dejamos funcionando con tu logo y tus colores.</span></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><div><b>Soporte por WhatsApp</b><span>Te ayudamos cuando tengas una duda o algo falle.</span></div></li></ul></div><div class="grp"><p class="grp-t">Chatbot con IA 24/7<small>Además</small></p><ul class="feat"><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><div><b>Chatbot con IA en la web de tu negocio</b><span>Responde a tus clientes dentro de tu página.</span></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><div><b>Atiende las 24 horas, los 7 días</b><span>También cuando tu local está cerrado.</span></div></li></ul></div><div class="gift"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M3 9h18M12 9v11M12 9C10.5 5.5 6.5 5.5 7 9M12 9c1.5-3.5 5.5-3.5 5 0"/></svg></i><div><b>De regalo: tu tarjeta de sellos</b><span>Lista en Apple y Google Wallet, sin costo extra.</span></div></div></div><a class="btn btn-white mag" href="https://wa.me/51977651675?text=Hola,%20quiero%20info%20del%20Plan%20Pro%20de%20YA!%20VOLVER%C3%81S" target="_blank" rel="noopener">Quiero el Plan Pro</a></article><article class="plan ultra" data-m="199" data-y="1990" data-i="899"><svg class="u-beam" aria-hidden="true"><rect width="100%" height="100%" rx="30" pathLength="100"/></svg><span class="u-bg" aria-hidden="true"><i></i><i></i></span><span class="plan-glare"></span><span class="best">Nuevo · con voz</span><div class="plan-ico"><span class="u-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div><h3>Plan <em>Ultra</em></h3><p class="plan-for">Lleva tu negocio <em>al futuro</em> con una IA que habla con tus clientes.</p><div class="pbx"><div class="pbx-a mo"><span class="pbx-c">Cupos de diciembre</span><span class="pbx-v"><i></i>3</span></div><div class="pbx-n"><p class="price"><span class="cur">US$</span><span class="num" data-k="main">199</span><span class="side"><span class="per" data-k="per">/mes</span></span></p></div><p class="pbx-f mo">Menos de US$7 al día.</p><p class="pbx-f an">Menos de US$6 al día. Ahorras US$398.</p></div><div class="box"><div class="row"><span>Instalación<small>Lanzamiento: primeros 5 negocios</small></span><b data-k="inst"><s aria-label="Después US$1,199">US$1,199</s>US$899</b></div></div><div class="inc"><div class="grp"><p class="grp-t">Todo lo del Plan Pro</p><ul class="u-all"><li>Página web</li><li>Chatbot 24/7</li><li>Soporte</li></ul></div><div class="grp"><p class="grp-t">Asistente con voz<small>Además</small></p><ul class="feat"><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><div><b>Atiende hablando, con voz natural</b><span>Siempre avisa que es una IA.</span></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><div><b>Aprende tu negocio</b><span>Tus servicios, precios y horarios.</span></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><div><b>Te pasa los clientes listos</b><span>Nombre, celular y resumen por WhatsApp.</span></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><div><b>Atiende de noche y los domingos</b><span>Cuando nadie contesta, ella sí.</span></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><div><b>300 minutos de voz al mes</b><span>Unas 150 conversaciones.</span></div></li></ul></div><details class="urec"><summary>Recargas de minutos<small>desde US$99</small></summary><ul class="u-rec"><li><b>500 min<small>Básica</small></b><strong>US$99</strong></li><li class="rec"><em>Recomendada</em><b>1,500 min<small>Ahorras US$48</small></b><strong>US$249</strong></li><li><b>5,000 min<small>Ahorras US$291</small></b><strong>US$699</strong></li></ul></details><div class="gift"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M3 9h18M12 9v11M12 9C10.5 5.5 6.5 5.5 7 9M12 9c1.5-3.5 5.5-3.5 5 0"/></svg></i><div><b>De regalo: tu tarjeta de sellos</b><span>Lista en Apple y Google Wallet, sin costo extra.</span></div></div></div><a class="btn btn-ultra mag" href="https://wa.me/51977651675?text=Hola,%20quiero%20info%20del%20Plan%20Ultra%20de%20YA!%20VOLVER%C3%81S" target="_blank" rel="noopener">Quiero el Plan Ultra</a><button type="button" class="btn btn-ultra2" id="ultraVoz"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>Escúchala ahora</button></article></div>
+    <div class="notes rv"><ul class="notes-l"><li>Precios en dólares (US$)</li><li>Instalación: un solo pago</li></ul><details class="cond"><summary>Condiciones de las ofertas</summary><ul><li><b>Plan Sellos</b><span>US$29 al mes hasta el 31 de diciembre de 2026, para los primeros 10 negocios. Desde enero: US$39.</span></li><li><b>Plan Ultra</b><span>Instalación a US$899 para los primeros 5 negocios. Después: US$1,199.</span></li><li><b>Minutos de voz</b><span>Los 300 del mes no se acumulan. Las recargas duran 2 meses.</span></li></ul></details></div>
   </div>
 </section>
 
@@ -716,46 +929,41 @@ var tl=gsap.timeline({repeat:-1,yoyo:true,defaults:{ease:'sine.inOut',duration:4
 tl.to(i,{borderRadius:shapes[(k+1)%4],rotation:k%2?-14:16,x:k%2?-16:14,y:k%2?12:-16}).to(i,{borderRadius:shapes[(k+2)%4],rotation:k%2?10:-8,x:k%2?10:-12,y:k%2?-14:18}).to(i,{borderRadius:shapes[(k+3)%4],rotation:0,x:0,y:0})});
 
 /* ---------- entrada del inicio ---------- */
-var l1=$$('.lg-ch.l1'),l2=$$('.lg-ch.l2:not(.dot)'),dots=$$('.lg-ch.dot'),logo=$('.logo');
-function org(g){return g.dataset.cx+' '+g.dataset.by}
-l1.concat(l2,dots).forEach(function(g){gsap.set(g,{svgOrigin:org(g)})});
+/* logo con volumen: copias del logo una detrás de otra */
+(function(){var box=$('.logo3d'),f=$('.logo',box);if(!f)return;var K=innerWidth<700?9:14,i,c,A=[26,92,200],B=[4,26,74];
+for(i=1;i<=K;i++){c=f.cloneNode(true);c.classList.add('lz');var t=(i-1)/(K-1);c.style.transform='translateZ(-'+(i*3.2).toFixed(1)+'px)';
+c.style.setProperty('--lf','rgb('+A.map(function(a,j){return Math.round(a+(B[j]-a)*t)}).join(',')+')');box.insertBefore(c,box.firstChild)}
+$$('.logo',box).forEach(function(s){$$('.lg-ch.dot',s).forEach(function(g,k){g.classList.add('d'+k)})})})();
+var logo=$('.logo3d'),dotsLoop=gsap.timeline({repeat:-1,repeatDelay:1.6,paused:true});
+[0,1,2].forEach(function(k){var d=$$('.lg-ch.d'+k);d.forEach(function(g){gsap.set(g,{svgOrigin:g.dataset.cx+' '+g.dataset.by})});
+dotsLoop.to(d,{y:-17,duration:.2,ease:'power2.out'},k*.13).to(d,{y:0,duration:.42,ease:'bounce.out'},k*.13+.2)});
 gsap.set('.hero-in',{visibility:'visible'});
-var dotsLoop=gsap.timeline({repeat:-1,repeatDelay:1.5,paused:true});
-dots.forEach(function(d,k){dotsLoop.to(d,{y:-17,duration:.2,ease:'power2.out'},k*.13).to(d,{y:0,duration:.42,ease:'bounce.out'},k*.13+.2)});
-var intro;
-if(lite){intro=gsap.timeline({delay:.1});
-intro.from('#navIn',{opacity:0,duration:.6},0).from('.chip,.h1t',{opacity:0,y:10,duration:.6,stagger:.1},.1)
- .from(l1,{opacity:0,y:-24,duration:.6,stagger:.12,ease:'power2.out'},.4).from(l2.concat(dots),{opacity:0,y:18,duration:.5,stagger:.05,ease:'power2.out'},.8)
- .from('.hero-sub,.hero-cta',{opacity:0,y:10,duration:.6,stagger:.1},1.3)}
-else{intro=gsap.timeline({delay:.15,onComplete:function(){dotsLoop.play()}});
-intro.from('#navIn',{y:-90,opacity:0,duration:.9,ease:'power4.out'},0)
- .from('.hero .blob',{scale:0,opacity:0,duration:1.3,stagger:.08,ease:'elastic.out(1,.75)'},.05)
+var intro=gsap.timeline({delay:.15,onComplete:function(){dotsLoop.play()}});
+if(lite){intro.from('#navIn',{opacity:0,duration:.6},0).from('.chip,.h1t,.logo-box,.hero .fl,.hero-sub,.hero-cta',{opacity:0,y:12,duration:.7,stagger:.09},.1)}
+else{intro.from('#navIn',{y:-90,opacity:0,duration:.9,ease:'power4.out'},0)
  .from('.chip',{y:20,opacity:0,scale:.9,duration:.6,ease:'back.out(2)'},.2)
  .from('.h1t .w',{yPercent:110,opacity:0,rotation:5,duration:.85,stagger:.07,ease:'power4.out'},.3)
- .from(l1,{y:-640,duration:1.05,stagger:.1,ease:'bounce.out'},.62)
- .from(l1,{opacity:0,duration:.18,stagger:.1,ease:'none'},.62)
- .to(l1,{scaleY:.8,scaleX:1.1,duration:.09,stagger:.1,ease:'power1.out'},1.0)
- .to(l1,{scaleY:1,scaleX:1,duration:.55,stagger:.1,ease:'elastic.out(1.1,.4)'},1.09)
+ .from(logo,{rotationX:-80,rotationY:-30,scale:.45,opacity:0,duration:1.6,ease:'elastic.out(1,.6)'},.55)
  .from('.logo-sh',{scaleX:0,opacity:0,duration:.9,ease:'power2.out'},.9)
- .from(l2,{y:150,opacity:0,scaleY:.4,duration:.75,stagger:.05,ease:'back.out(2.2)'},1.25)
- .from(dots,{scale:0,duration:.4,stagger:.12,ease:'back.out(3.4)'},1.85)
- .from('.hero-sub',{y:26,opacity:0,duration:.8},1.55)
- .from('.hero-cta .btn',{y:26,opacity:0,duration:.7,stagger:.09,ease:'back.out(1.6)',clearProps:'transform,opacity'},1.75)
- .from('.scroll-hint',{opacity:0,duration:.6},2.3);}
+ .from('.hero .fl',{scale:0,opacity:0,duration:.9,stagger:.13,ease:'back.out(1.9)'},1.05)
+ .from('.hero-sub',{y:26,opacity:0,duration:.8},1.35)
+ .from('.hero-cta .btn',{y:26,opacity:0,duration:.7,stagger:.09,ease:'back.out(1.6)',clearProps:'transform,opacity'},1.5)
+ .from('.scroll-hint',{opacity:0,duration:.6},2.1)}
 
 if(!lite){
-/* al bajar: el logo crece y el texto se va */
+/* al bajar: el logo crece, el texto se va y lo que flota sube a otra velocidad */
 gsap.timeline({scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:.5}})
- .to('.logo-box',{scale:1.16,yPercent:-12,ease:'none'},0)
+ .to('.logo-box',{scale:1.12,yPercent:-10,ease:'none'},0)
  .to('.chip,.hero h1',{y:-50,opacity:0,ease:'none',duration:.5},0)
  .to('.hero-sub,.hero-cta',{y:-30,opacity:0,ease:'none',duration:.45},0)
  .to('.scroll-hint',{opacity:0,duration:.15,ease:'none'},0);
-$$('.hero .blob').forEach(function(b){gsap.to(b,{yPercent:-60*(+b.dataset.sp),ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}})});}
+$$('.hero .fl').forEach(function(b,k){gsap.to(b,{yPercent:-70-k*50,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}})});}
 
-/* mouse: el logo se inclina y las formas se mueven */
-if(fine){var rx=gsap.quickTo(logo,'rotationX',{duration:.7,ease:'power3.out'}),ry=gsap.quickTo(logo,'rotationY',{duration:.7,ease:'power3.out'});
-var bl=$$('.hero .blob').map(function(b){return{x:gsap.quickTo(b,'x',{duration:1,ease:'power3.out'}),y:gsap.quickTo(b,'y',{duration:1,ease:'power3.out'}),m:+b.dataset.mp}});
-$('.hero').addEventListener('pointermove',function(e){var px=e.clientX/innerWidth-.5,py=e.clientY/innerHeight-.5;rx(-py*14);ry(px*18);bl.forEach(function(b){b.x(px*b.m);b.y(py*b.m)})});
+/* mouse: el logo gira y lo que flota se mueve */
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){var rx=gsap.quickTo(logo,'rotationX',{duration:.7,ease:'power3.out'}),ry=gsap.quickTo(logo,'rotationY',{duration:.7,ease:'power3.out'});
+var bl=$$('.hero .fl').map(function(b){return{x:gsap.quickTo(b,'x',{duration:1,ease:'power3.out'}),y:gsap.quickTo(b,'y',{duration:1,ease:'power3.out'}),m:+b.dataset.mp}});
+$('.hero').addEventListener('pointermove',function(e){var px=e.clientX/innerWidth-.5,py=e.clientY/innerHeight-.5;rx(-py*18);ry(px*30);bl.forEach(function(b){b.x(px*b.m);b.y(py*b.m)})});}
+if(fine){
 $$('.mag').forEach(function(b){var x=gsap.quickTo(b,'x',{duration:.45,ease:'power3.out'}),y=gsap.quickTo(b,'y',{duration:.45,ease:'power3.out'});
 b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();x((e.clientX-r.left-r.width/2)*.28);y((e.clientY-r.top-r.height/2)*.38)});
 b.addEventListener('pointerleave',function(){x(0);y(0)})})}
@@ -844,9 +1052,9 @@ if(D.fonts&&D.fonts.ready)D.fonts.ready.then(function(){ScrollTrigger.refresh()}
 <!-- Valeria: asistente de voz con IA (ElevenLabs). Se carga después de la página para no frenarla. -->
 <div class="val-hola off" id="valHola" role="dialog" aria-labelledby="valT" hidden>
   <h2 id="valT"><i></i>¿Te atiendo por voz?</h2>
-  <p>Soy Valeria, la asistente con IA de YA! VOLVERÁS. Tu navegador te va a pedir permiso para usar el micrófono: acéptalo y empezamos a conversar.</p>
+  <p>Soy Valeria, asistente con IA. Acepta el micrófono y conversamos.</p>
   <div class="val-bt"><button type="button" class="val-si" id="valGo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg>Permitir y hablar</button><button type="button" class="val-no" id="valX">Ahora no</button></div>
-  <small>Hasta 3 minutos. No se graba tu voz; el texto de la conversación se guarda 30 días para mejorar la atención.</small>
+  <small>Hasta 3 minutos. No grabamos tu voz; el texto se guarda 30 días.</small>
 </div>
 <elevenlabs-convai agent-id="agent_0701m8x1bft0fw1az1s3cegr8zz1"></elevenlabs-convai>
 <script>
@@ -858,12 +1066,41 @@ addEventListener('load',function(){setTimeout(function(){var s=document.createEl
   function boton(){var r=w.shadowRoot;if(!r)return null;var b=r.querySelectorAll('button');for(var i=0;i<b.length;i++){if(/hablar/i.test(b[i].textContent||''))return b[i]}return null}
   function cerrar(){clearTimeout(reloj);if(caja.hidden)return;caja.classList.add('off');setTimeout(function(){caja.hidden=true},450);try{sessionStorage.setItem('yvValeria','1')}catch(e){}}
   function abrir(){caja.hidden=false;requestAnimationFrame(function(){requestAnimationFrame(function(){caja.classList.remove('off')})});clearTimeout(reloj);reloj=setTimeout(cerrar,30000)}
+  var uv=document.getElementById('ultraVoz');if(uv)uv.addEventListener('click',function(){if(ok){var b=boton();if(b)b.click()}else{abrir();si.focus()}});
   si.addEventListener('click',function(){ok=true;try{sessionStorage.setItem('yvValeriaOk','1')}catch(e){}var b=boton();cerrar();if(b)b.click()});
   no.addEventListener('click',cerrar);
   /* si tocan el botón de Valeria sin haber aceptado, primero sale el aviso */
   w.addEventListener('click',function(e){if(ok)return;e.stopPropagation();e.preventDefault();abrir();si.focus()},true);
   var chat=document.getElementById('botBtn');if(chat)chat.addEventListener('click',cerrar);
   addEventListener('load',function(){if(visto||ok)return;var n=0,t=setInterval(function(){n++;if(boton()){clearInterval(t);abrir()}else if(n>24)clearInterval(t)},500)});
+})();
+</script>
+<script>
+/* Plan Ultra: electricidad por toda la tarjeta; sube en ondas y deja chispas sueltas */
+(function(){var card=document.querySelector('.plan.ultra');if(!card||!card.getBoundingClientRect)return;
+var cv=document.createElement('canvas');cv.className='u-zap';cv.setAttribute('aria-hidden','true');card.appendChild(cv);
+var x=cv.getContext('2d');if(!x)return;
+var M=30,W=0,H=0,on=false,slow=matchMedia('(prefers-reduced-motion:reduce)').matches,tm=0,wave=null,next=0,sp=[];
+function size(){var d=Math.min(2,window.devicePixelRatio||1);W=card.offsetWidth+M*2;H=card.offsetHeight+M*2;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0)}
+function rnd(a,b){return a+Math.random()*(b-a)}
+function jag(x0,y0,x1,y1,amp){var n=Math.max(3,Math.round(Math.sqrt((x1-x0)*(x1-x0)+(y1-y0)*(y1-y0))/11)),p=[],i,t,nx=-(y1-y0),ny=x1-x0,l=Math.sqrt(nx*nx+ny*ny)||1;nx/=l;ny/=l;
+for(i=0;i<=n;i++){t=i/n;var o=(i===0||i===n)?0:(Math.random()<.2?rnd(-amp*2,amp*2):rnd(-amp,amp));p.push([x0+(x1-x0)*t+nx*o,y0+(y1-y0)*t+ny*o])}return p}
+function line(p,a){x.beginPath();x.moveTo(p[0][0],p[0][1]);for(var i=1;i<p.length;i++)x.lineTo(p[i][0],p[i][1]);
+x.globalAlpha=a;x.shadowColor='#A855F7';x.shadowBlur=16;x.strokeStyle='rgba(176,96,255,.95)';x.lineWidth=3.2;x.stroke();
+x.shadowBlur=5;x.strokeStyle='#FCF6FF';x.lineWidth=1.3;x.stroke();x.globalAlpha=1}
+function bolt(x0,y0,x1,y1,amp,a){var p=jag(x0,y0,x1,y1,amp);line(p,a);if(Math.random()<.55){var k=p[1+(Math.random()*(p.length-2)|0)];line(jag(k[0],k[1],k[0]+rnd(-34,34),k[1]+rnd(-46,46),6),a*.8)}}
+function frame(){if(!on)return;var now=Date.now(),i;x.clearRect(0,0,W,H);x.lineJoin='round';x.lineCap='round';
+if(!wave&&now>next){wave={y:H-M+10};card.classList.add('zapon')}
+if(wave){var y=wave.y,n=2+(Math.random()*2|0);for(i=0;i<n;i++){var yy=y+rnd(-22,22);bolt(rnd(M-12,W*.45),yy,rnd(W*.55,W-M+12),yy+rnd(-26,26),10,1)}
+bolt(rnd(M,W*.5),y+rnd(60,130),rnd(W*.5,W-M),y+rnd(60,130),8,.45);
+bolt(M+rnd(-8,8),y+40,M+rnd(-10,10),y-rnd(40,90),7,.9);bolt(W-M+rnd(-8,8),y+40,W-M+rnd(-10,10),y-rnd(40,90),7,.9);
+wave.y-=H/(slow?34:22);if(wave.y<M-30){wave=null;card.classList.remove('zapon');next=now+(slow?rnd(4200,6500):rnd(1500,2800))}}
+if(Math.random()<(slow?.03:.14)){var cx=rnd(M+10,W-M-10),cy=rnd(M+10,H-M-10),an=rnd(0,6.28),L=rnd(34,96);sp.push({a:[cx,cy,cx+Math.cos(an)*L,cy+Math.sin(an)*L],f:2+(Math.random()*3|0)})}
+sp=sp.filter(function(q){bolt(q.a[0],q.a[1],q.a[2],q.a[3],7,.85);return --q.f>0});
+tm=setTimeout(frame,slow?70:48)}
+function go(v){if(v&&!on){on=true;next=Date.now()+500;frame()}else if(!v&&on){on=false;clearTimeout(tm);wave=null;sp=[];card.classList.remove('zapon');x.clearRect(0,0,W,H)}}
+size();if(window.ResizeObserver)new ResizeObserver(size).observe(card);
+if(window.IntersectionObserver)new IntersectionObserver(function(e){go(e[0].isIntersecting)}).observe(card);else go(true);
 })();
 </script>
 </body>
