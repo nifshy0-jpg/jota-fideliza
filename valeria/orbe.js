@@ -2,8 +2,20 @@
    Lo usan la portada (se abre encima) y /valeria/ (página completa). */
 const AGENTE = 'agent_0701m8x1bft0fw1az1s3cegr8zz1', WA = 'https://wa.me/51977651675?text=';
 const CSS = `
-.vx{position:fixed;inset:0;z-index:90;display:grid;place-items:center;overflow:hidden;color:#fff;font-family:'Onest',system-ui,sans-serif;background:radial-gradient(70% 55% at 50% 40%,#101C6E 0%,#080E3C 44%,#03061A 100%);opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s .45s}
-.vx.on{opacity:1;visibility:visible;transition:opacity .45s ease}
+.vx{position:fixed;z-index:90;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:min(360px,calc(100vw - 32px));border-radius:30px;box-shadow:0 0 0 1.5px rgba(140,190,255,.5),0 40px 80px -30px rgba(3,10,60,.95);transform:translateY(24px) scale(.96);transform-origin:0 100%;display:grid;place-items:center;overflow:hidden;color:#fff;font-family:'Onest',system-ui,sans-serif;background:radial-gradient(70% 55% at 50% 40%,#101C6E 0%,#080E3C 44%,#03061A 100%);opacity:0;visibility:hidden;transition:opacity .35s ease,transform .45s cubic-bezier(.16,1,.3,1),visibility 0s .45s}
+.vx.on{opacity:1;visibility:visible;transform:none;transition:opacity .35s ease,transform .45s cubic-bezier(.16,1,.3,1)}
+.vx.vx-full{inset:0;left:0;bottom:0;width:auto;border-radius:0;box-shadow:none}
+.vx:not(.vx-full) .vx-piso{display:none}
+.vx:not(.vx-full) .vx-in{padding:50px 16px 40px;gap:10px}
+.vx:not(.vx-full) .vx-orbe{width:min(64vw,230px);margin:-3% 0}
+.vx:not(.vx-full) .vx-btn{height:48px;padding:0 22px;font-size:15.5px}
+.vx:not(.vx-full) .vx-x{right:10px;top:10px;width:38px;height:38px;font-size:21px}
+.vx:not(.vx-full) .vx-chip{position:absolute;left:14px;top:14px;height:26px;font-size:10px}
+.vx:not(.vx-full) .vx-nota{bottom:10px;font-size:10.5px}
+@media (max-width:520px){.vx:not(.vx-full){left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));width:auto}.vx:not(.vx-full) .vx-in{display:grid;grid-template-columns:118px 1fr;align-items:center;justify-items:start;text-align:left;column-gap:12px;row-gap:4px;padding:46px 14px 34px}.vx:not(.vx-full) .vx-orbe{grid-row:1/4;width:118px;margin:0}.vx:not(.vx-full) .vx-fila{justify-content:flex-start}.vx:not(.vx-full) .vx-pase{grid-column:1/-1;justify-items:stretch;width:100%}.vx:not(.vx-full) .vx-pase .vx-btn{width:100%}.vx:not(.vx-full) .vx-nom{letter-spacing:.3em;text-indent:0}}
+@media (min-width:521px){.vx.on.vx-der:not(.vx-full){transform:translateX(calc(100vw - 100% - 48px))}}
+.plan.vx-foco{outline:3px solid #6FE3FF;outline-offset:5px;animation:vxFoco 1.2s ease-in-out 4}
+@keyframes vxFoco{50%{outline-color:rgba(111,227,255,.25);outline-offset:9px}}
 .vx *{box-sizing:border-box}
 .vx :where(button,a){font:inherit;color:inherit;border:0;background:none;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent}
 .vx-luz{position:absolute;width:70vmax;height:70vmax;border-radius:50%;left:-26vmax;top:-30vmax;background:radial-gradient(circle,rgba(46,123,255,.3),rgba(46,123,255,0) 60%);animation:vxDer 16s ease-in-out infinite alternate}
@@ -58,8 +70,10 @@ function montar() {
   el.go.addEventListener('click', empezar);
   el.fin.addEventListener('click', colgar);
   el.x.addEventListener('click', cerrar);
+  el.wa.addEventListener('click', colgar);
   addEventListener('resize', medir);
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && vivo && !opciones.fija) cerrar(); });
+  raiz.setAttribute('aria-modal', 'false');
   pon('reposo', 'Asistente con inteligencia artificial');
 }
 function medir() { if (!el.cv) return; const d = Math.min(2, devicePixelRatio || 1), s = el.cv.clientWidth; el.cv.width = el.cv.height = Math.round(s * d); }
@@ -103,9 +117,23 @@ function cuadro(now) {
 function mostrarWA(p) {
   p = p || {};
   const txt = 'Hola Jason, hablé con Valeria en yavolveras.com.' + (p.negocio ? ' Mi negocio: ' + p.negocio + '.' : '') + (p.plan ? ' Me recomendó el ' + p.plan + '.' : '') + (p.resumen ? ' ' + p.resumen : '');
-  el.wa.href = WA + encodeURIComponent(txt); el.pase.hidden = false;
+  el.wa.href = WA + encodeURIComponent(txt); el.pase.hidden = false; cierre = 1; quieto = 0;
   return 'Botón de WhatsApp mostrado en pantalla';
 }
+function mostrarPlan(p) {
+  const n = String((p && p.plan) || '').toLowerCase(), clave = ['sellos', 'web', 'pro', 'ultra'].find((k) => n.includes(k));
+  const t = clave && [...document.querySelectorAll('#grid .plan')].find((a) => (a.querySelector('h3') || {}).textContent.toLowerCase().includes(clave));
+  if (!t) return 'No hay planes en esta pantalla';
+  document.querySelectorAll('.plan.vx-foco').forEach((a) => a.classList.remove('vx-foco'));
+  let y = -84; for (let e = t; e; e = e.offsetParent) y += e.offsetTop; /* posicion real: la tarjeta puede estar a media animacion de entrada */
+  scrollTo({ top: y, behavior: lento ? 'auto' : 'smooth' });
+  const r = t.getBoundingClientRect(); raiz.classList.toggle('vx-der', r.left + r.width / 2 < innerWidth / 2); /* el panel se aparta para no tapar el plan */
+  t.classList.add('vx-foco'); setTimeout(() => t.classList.remove('vx-foco'), 6000);
+  return 'Plan mostrado en pantalla';
+}
+/* colgar sola: 5 s despues de dejar el boton de WhatsApp, o tras 25 s sin que nadie hable */
+let quieto = 0, cierre = 0;
+function vigilar() { if (!conv) return; const habla = modo === 'habla' || nivel > .16; quieto = habla ? 0 : quieto + 1; if (quieto >= (cierre ? 5 : 25)) { colgar(); return; } setTimeout(vigilar, 1000); }
 function alTerminar() { conv = null; el.fin.hidden = true; el.go.hidden = false; el.go.textContent = 'Hablar otra vez'; pon('reposo', el.pase.hidden ? 'Conversación terminada' : 'Toca el botón verde para seguir con Jason'); }
 function colgar() { if (conv) { try { conv.endSession(); } catch (e) { alTerminar(); } } }
 async function empezar() {
@@ -116,8 +144,8 @@ async function empezar() {
   try {
     const { Conversation } = await import('https://cdn.jsdelivr.net/npm/@elevenlabs/client/+esm');
     const base = {
-      agentId: AGENTE, clientTools: { mostrar_whatsapp: mostrarWA },
-      onConnect: () => { el.fin.hidden = false; pon('escucha', 'Te escucho'); },
+      agentId: AGENTE, clientTools: { mostrar_whatsapp: mostrarWA, mostrar_plan: mostrarPlan },
+      onConnect: () => { el.fin.hidden = false; pon('escucha', 'Te escucho'); quieto = 0; cierre = 0; setTimeout(vigilar, 1000); },
       onDisconnect: alTerminar,
       onError: () => { if (conv) pon(modo, 'Se cortó un momento…'); },
       onModeChange: (m) => { const v = (m && m.mode) || m; v === 'speaking' ? pon('habla', 'Valeria está hablando') : pon('escucha', 'Te escucho'); }
@@ -132,9 +160,9 @@ async function empezar() {
   }
 }
 export function abrir(o) {
-  opciones = o || {}; montar(); el.x.hidden = !!opciones.fija;
-  raiz.classList.add('on'); if (!opciones.fija) document.documentElement.style.overflow = 'hidden';
+  opciones = o || {}; montar(); el.x.hidden = !!opciones.fija; raiz.classList.toggle('vx-full', !!opciones.fija);
+  raiz.classList.add('on'); document.dispatchEvent(new CustomEvent('valeria:abre'));
   if (!vivo) { vivo = true; medir(); requestAnimationFrame(cuadro); }
   if (opciones.empezar) empezar();
 }
-export function cerrar() { colgar(); vivo = false; if (raiz) raiz.classList.remove('on'); document.documentElement.style.overflow = ''; }
+export function cerrar() { colgar(); vivo = false; if (raiz) raiz.classList.remove('on'); document.dispatchEvent(new CustomEvent('valeria:cierra')); }

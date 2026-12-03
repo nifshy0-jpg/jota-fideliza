@@ -1079,6 +1079,7 @@ if(D.fonts&&D.fonts.ready)D.fonts.ready.then(function(){ScrollTrigger.refresh()}
   si.addEventListener('click',function(){ok=true;try{sessionStorage.setItem('yvValeriaOk','1')}catch(e){}cerrar();hablar()});
   no.addEventListener('click',cerrar);
   orb.addEventListener('click',pedir);
+  document.addEventListener('valeria:abre',function(){orb.style.visibility='hidden'});document.addEventListener('valeria:cierra',function(){orb.style.visibility=''});
   var uv=document.getElementById('ultraVoz');if(uv)uv.addEventListener('click',pedir);
   var chat=document.getElementById('botBtn');if(chat)chat.addEventListener('click',cerrar);
   addEventListener('load',function(){if(visto||ok)return;setTimeout(abrir,1600)});
