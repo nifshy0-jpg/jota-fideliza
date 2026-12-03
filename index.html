@@ -312,17 +312,18 @@ svg{display:block}.sr{position:absolute;width:1px;height:1px;overflow:hidden;cli
 .mnote{font-size:12.5px;color:var(--soft)}
 @media (min-width:900px){.mk{grid-template-columns:1.05fr .95fr;grid-template-areas:'f v' 'c v';gap:22px 64px;align-items:start}.mk-form{grid-area:f}.mk-view{grid-area:v;align-self:center}.mk-cta{grid-area:c}.mphone{width:min(320px,26vw)}}
 
-/* ---------- Valeria: saludo al entrar ---------- */
-.val-hola{position:fixed;z-index:58;left:16px;bottom:calc(98px + env(safe-area-inset-bottom));width:min(310px,calc(100vw - 32px));display:grid;grid-template-columns:1fr 36px;gap:0 6px;align-items:start;padding:14px 8px 14px 16px;border-radius:20px 20px 20px 6px;background:#fff;color:var(--ink);box-shadow:0 22px 44px -18px rgba(10,27,61,.55),0 0 0 1px var(--line);transition:transform .45s var(--arrive),opacity .3s ease}
+/* ---------- Valeria: permiso para atender por voz ---------- */
+.val-hola{position:fixed;z-index:58;left:16px;bottom:calc(98px + env(safe-area-inset-bottom));width:min(340px,calc(100vw - 32px));padding:18px 18px 14px;border-radius:22px 22px 22px 6px;background:#fff;color:var(--ink);box-shadow:0 26px 54px -18px rgba(10,27,61,.6),0 0 0 1px var(--line);transition:transform .45s var(--arrive),opacity .3s ease}
 .val-hola[hidden]{display:none}
 .val-hola.off{transform:translateY(14px) scale(.96);opacity:0;pointer-events:none}
-.val-go{grid-column:1;text-align:left;display:block}
-.val-go b{display:flex;align-items:center;gap:8px;font-family:var(--display);font-weight:800;font-size:16px;letter-spacing:-.02em;line-height:1.2}
-.val-go b i{flex:none;width:9px;height:9px;border-radius:50%;background:#1DB954;box-shadow:0 0 0 4px rgba(29,185,84,.18)}
-.val-go span{display:block;margin-top:6px;font-size:14.5px;line-height:1.4;color:#4A5B7C}
-.val-go em{display:inline-flex;align-items:center;margin-top:10px;height:36px;padding:0 14px;border-radius:999px;background:var(--blue);color:#fff;font-style:normal;font-family:var(--display);font-weight:700;font-size:14px}
-.val-x{grid-column:2;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--soft)}
-.val-x svg{width:16px;height:16px;stroke:currentColor;stroke-width:2.4;fill:none;stroke-linecap:round}
+.val-hola h2{display:flex;align-items:center;gap:9px;margin:0;font-family:var(--display);font-weight:800;font-size:18px;letter-spacing:-.02em;line-height:1.2}
+.val-hola h2 i{flex:none;width:10px;height:10px;border-radius:50%;background:#1DB954;box-shadow:0 0 0 4px rgba(29,185,84,.18)}
+.val-hola p{margin:8px 0 0;font-size:14.5px;line-height:1.45;color:#4A5B7C}
+.val-bt{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.val-si{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 18px;border-radius:999px;background:var(--blue);color:#fff;font-family:var(--display);font-weight:700;font-size:15px}
+.val-si svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.val-no{height:46px;padding:0 14px;border-radius:999px;font-family:var(--display);font-weight:700;font-size:14.5px;color:#4A5B7C}
+.val-hola small{display:block;margin-top:10px;font-size:12px;line-height:1.4;color:#6B7A99}
 @media (prefers-reduced-motion:reduce){.val-hola{transition:opacity .2s ease}.val-hola.off{transform:none}}
 /* ---------- asistente ---------- */
 .bot-btn{position:fixed;z-index:60;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 20px 0 16px;border-radius:999px;background:var(--ink);color:#fff;font-family:var(--display);font-weight:700;font-size:15px;box-shadow:0 18px 34px -14px rgba(10,27,61,.8);transition:transform .3s var(--arrive),opacity .2s ease}
@@ -841,25 +842,28 @@ if(D.fonts&&D.fonts.ready)D.fonts.ready.then(function(){ScrollTrigger.refresh()}
 });
 </script>
 <!-- Valeria: asistente de voz con IA (ElevenLabs). Se carga después de la página para no frenarla. -->
-<div class="val-hola off" id="valHola" hidden>
-  <button type="button" class="val-go" id="valGo"><b><i></i>Hola, soy Valeria</b><span>Soy la asistente con IA de YA! VOLVERÁS. Te explico por voz cómo hacer que tus clientes vuelvan.</span><em>Toca aquí y hablamos</em></button>
-  <button type="button" class="val-x" id="valX" aria-label="Cerrar el saludo de Valeria"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+<div class="val-hola off" id="valHola" role="dialog" aria-labelledby="valT" hidden>
+  <h2 id="valT"><i></i>¿Te atiendo por voz?</h2>
+  <p>Soy Valeria, la asistente con IA de YA! VOLVERÁS. Tu navegador te va a pedir permiso para usar el micrófono: acéptalo y empezamos a conversar.</p>
+  <div class="val-bt"><button type="button" class="val-si" id="valGo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg>Permitir y hablar</button><button type="button" class="val-no" id="valX">Ahora no</button></div>
+  <small>Hasta 3 minutos. No se graba tu voz; el texto de la conversación se guarda 30 días para mejorar la atención.</small>
 </div>
 <elevenlabs-convai agent-id="agent_0701m8x1bft0fw1az1s3cegr8zz1"></elevenlabs-convai>
 <script>
 addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.src='https://unpkg.com/@elevenlabs/convai-widget-embed';s.async=true;s.type='text/javascript';document.body.appendChild(s)},1200)});
 (function(){
-  var caja=document.getElementById('valHola'),ir=document.getElementById('valGo'),x=document.getElementById('valX'),w=document.querySelector('elevenlabs-convai'),visto=false;
-  try{visto=sessionStorage.getItem('yvValeria')==='1'}catch(e){}
-  function boton(){var r=w&&w.shadowRoot;if(!r)return null;var b=r.querySelectorAll('button');for(var i=0;i<b.length;i++){if(/hablar/i.test(b[i].textContent||''))return b[i]}return null}
-  function cerrar(){if(!caja||caja.hidden)return;caja.classList.add('off');setTimeout(function(){caja.hidden=true},450);try{sessionStorage.setItem('yvValeria','1')}catch(e){}}
-  function abrir(){if(visto||!boton())return false;caja.hidden=false;requestAnimationFrame(function(){requestAnimationFrame(function(){caja.classList.remove('off')})});setTimeout(cerrar,22000);return true}
+  var caja=document.getElementById('valHola'),si=document.getElementById('valGo'),no=document.getElementById('valX'),w=document.querySelector('elevenlabs-convai'),ok=false,visto=false,reloj=0;
+  try{ok=sessionStorage.getItem('yvValeriaOk')==='1';visto=sessionStorage.getItem('yvValeria')==='1'}catch(e){}
   if(!caja||!w)return;
-  ir.addEventListener('click',function(){var b=boton();cerrar();if(b)b.click()});
-  x.addEventListener('click',cerrar);
-  w.addEventListener('click',cerrar);
+  function boton(){var r=w.shadowRoot;if(!r)return null;var b=r.querySelectorAll('button');for(var i=0;i<b.length;i++){if(/hablar/i.test(b[i].textContent||''))return b[i]}return null}
+  function cerrar(){clearTimeout(reloj);if(caja.hidden)return;caja.classList.add('off');setTimeout(function(){caja.hidden=true},450);try{sessionStorage.setItem('yvValeria','1')}catch(e){}}
+  function abrir(){caja.hidden=false;requestAnimationFrame(function(){requestAnimationFrame(function(){caja.classList.remove('off')})});clearTimeout(reloj);reloj=setTimeout(cerrar,30000)}
+  si.addEventListener('click',function(){ok=true;try{sessionStorage.setItem('yvValeriaOk','1')}catch(e){}var b=boton();cerrar();if(b)b.click()});
+  no.addEventListener('click',cerrar);
+  /* si tocan el botón de Valeria sin haber aceptado, primero sale el aviso */
+  w.addEventListener('click',function(e){if(ok)return;e.stopPropagation();e.preventDefault();abrir();si.focus()},true);
   var chat=document.getElementById('botBtn');if(chat)chat.addEventListener('click',cerrar);
-  addEventListener('load',function(){var n=0,t=setInterval(function(){n++;if(abrir()||n>24)clearInterval(t)},500)});
+  addEventListener('load',function(){if(visto||ok)return;var n=0,t=setInterval(function(){n++;if(boton()){clearInterval(t);abrir()}else if(n>24)clearInterval(t)},500)});
 })();
 </script>
 </body>
