@@ -65,7 +65,7 @@ type Estado = {
   ultima_compra?: { monto: number; fecha: string } | null;
 };
 // Textos de la franja de sellos: rótulo, y frase que cambia según el avance del cliente.
-// «gratis»: negocios donde la visita que completa la tarjeta es el premio (barberías).
+// «gratis»: negocios donde la visita que completa la tarjeta es el premio (barberías y car wash).
 const ORDINAL: Record<number, string> = { 2: "segunda", 3: "tercera", 4: "cuarta", 5: "quinta", 6: "sexta", 7: "séptima", 8: "octava", 9: "novena", 10: "décima" };
 function rotuloFranja(meta: number, ganado: boolean, gratis: boolean) {
   if (ganado) return "Tu premio está listo";
@@ -89,7 +89,8 @@ const DIAS = ["", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado
 function reglas(n: Estado["negocio"]) {
   const cerrado = (n.dias_cerrado || []).map((d) => DIAS[d]).filter(Boolean);
   const sinContar = cerrado.length ? ` (sin contar ${cerrado.length > 1 ? cerrado.slice(0, -1).join(", ") + " y " + cerrado[cerrado.length - 1] : cerrado[0]})` : "";
-  return `1 sello al día con ${palabra(n)} desde ${soles(n.monto_minimo)}.` +
+  // Sin monto mínimo (ej. car wash: 1 sello por lavado) la regla no menciona soles
+  return (Number(n.monto_minimo) > 0 ? `1 sello al día con ${palabra(n)} desde ${soles(n.monto_minimo)}.` : `1 sello por ${n.rubro === "carwash" ? "lavado" : palabra(n)} (máximo 1 al día).`) +
     (n.visita_gratis ? ` Con ${n.meta_sellos - 1} sellos, tu siguiente visita es gratis.` : ` El premio se reclama el mismo día en caja; plazo máximo: ${n.premio_vigencia_dias} días${sinContar}.`) +
     ` Si pasas ${n.dias_inactividad ?? 40} días sin venir, tus sellos se reinician.`;
 }
@@ -99,7 +100,7 @@ function textoCercania(e: Estado) {
   const n = e.negocio.nombre, p = e.premio_disponible, faltan = e.meta - e.sellos;
   if (p) return `Tu premio te espera en ${n}: ${p.descripcion} 🎁`;
   if (e.sellos > 0 && faltan > 0) return `¡Te faltan ${faltan} sello${faltan === 1 ? "" : "s"} para tu premio! Pasa por ${n}`;
-  return `Estás cerca de ${n} ${e.negocio.rubro === "barberia" ? "💈" : "🍗"} Suma tu sello de hoy`;
+  return `Estás cerca de ${n} ${e.negocio.rubro === "barberia" ? "💈" : e.negocio.rubro === "carwash" ? "🚗" : "🍗"} Suma tu sello de hoy`;
 }
 // Con el premio ganado y la tarjeta nueva aún sin sellos, se muestra la tarjeta completa (no vacía)
 const vistos = (e: Estado) => e.premio_disponible && e.sellos === 0 ? e.meta : e.sellos;
@@ -251,7 +252,7 @@ function applePorTipo(c: Record<string, string>, tipo: string): Apple | null {
   }
   return null;
 }
-const palabra = (n: { rubro?: string }) => n.rubro === "barberia" ? "visita" : "compra";
+const palabra = (n: { rubro?: string }) => n.rubro === "barberia" || n.rubro === "carwash" ? "visita" : "compra";
 async function authToken(c: Record<string, string>, clienteId: string) { return await hmac(c.wallet_auth_secret, "apple:" + clienteId); }
 
 // «viejo»: la tarjeta que tiene el iPhone se emitió con un identificador que el negocio ya no usa; se entrega vencida para que el Wallet la retire.

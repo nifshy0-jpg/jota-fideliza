@@ -171,11 +171,17 @@ const app = document.getElementById('app');
 const $ = (s, r=document) => r.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const soles = n => 'S/ ' + Number(n||0).toLocaleString('es-PE',{minimumFractionDigits:2,maximumFractionDigits:2});
-// ----- Rubros: cada negocio pertenece a uno y la app habla en sus palabras (restaurante: «compra»; barbería: «visita») -----
-const RUBROS = {restaurante:'Restaurantes', barberia:'Barberías', otro:'Otros negocios'};
-const RUBRO_UNO = {restaurante:'Restaurante', barberia:'Barbería', otro:'Otro'};
+// ----- Rubros: cada negocio pertenece a uno y la app habla en sus palabras (restaurante: «compra»; barbería y car wash: «visita») -----
+const RUBROS = {restaurante:'Restaurantes', barberia:'Barberías', carwash:'Car wash', otro:'Otros negocios'};
+const RUBRO_UNO = {restaurante:'Restaurante', barberia:'Barbería', carwash:'Car wash', otro:'Otro'};
 let RUBRO_ACTUAL = 'restaurante';
-const pal = n => ((n&&n.rubro)||RUBRO_ACTUAL)==='barberia' ? 'visita' : 'compra';
+const rubroDe = n => (n&&n.rubro)||RUBRO_ACTUAL;
+const pal = n => ['barberia','carwash'].includes(rubroDe(n)) ? 'visita' : 'compra';
+// Negocios sin monto mínimo (ej. car wash: 1 sello por lavado): la regla no menciona soles y el monto es opcional
+const sinMinimo = n => !(Number(n&&n.monto_minimo)>0);
+const cosa = n => rubroDe(n)==='carwash' ? 'lavado' : pal(n);
+const deLaCosa = n => rubroDe(n)==='carwash' ? 'del lavado' : 'de la '+pal(n);
+const reglaSello = n => sinMinimo(n) ? `1 sello por ${cosa(n)} (máximo 1 al día)` : `1 sello al día con ${pal(n)} desde ${soles(n.monto_minimo)}`;
 const Pal = n => { const w=pal(n); return w[0].toUpperCase()+w.slice(1); };
 const fecha = d => new Date(d).toLocaleDateString('es-PE',{day:'2-digit',month:'short'});
 const fechaHora = d => new Date(d).toLocaleString('es-PE',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',hour12:false}).replace(',','');
@@ -304,7 +310,7 @@ async function lienzoMaterial(n, tipo){
     const lado=Math.min(980, H-y-560); ctx.fillStyle='#fff'; redondo(ctx,(W-lado)/2-40,y,lado+80,lado+80,60); ctx.fill(); dibujarQR(ctx,url,(W-lado)/2,y+40,lado); y+=lado+80+70;
     y=textoCentrado(ctx, `Junta ${n.meta_sellos} sellos y llévate`, W/2, y, W-240, 60, 700, N, T2, 1);
     y=textoCentrado(ctx, n.premio, W/2, y+10, W-220, 92, 800, B, A, 2, 1.05)+30;
-    textoCentrado(ctx, `1 sello al día con ${pal(n)} desde ${soles(n.monto_minimo)}`, W/2, y, W-240, 48, 700, N, T2, 1);
+    textoCentrado(ctx, reglaSello(n), W/2, y, W-240, 48, 700, N, T2, 1);
     ctx.globalAlpha=.6; textoCentrado(ctx, 'YA! VOLVERÁS...', W/2, H-110, W, 44, 400, 'Anton, sans-serif', T, 1); ctx.globalAlpha=1;
   } else {
     y=60;
@@ -383,7 +389,7 @@ function guardarVisto(tok, e){ try{ localStorage.setItem(vistoKey(tok), JSON.str
 const DIAS_SEM = ['','lunes','martes','miércoles','jueves','viernes','sábado','domingo'];
 // Reglas en letra chica (las mismas que salen al reverso de la tarjeta del Wallet)
 function reglasTxt(n){ const c=(n.dias_cerrado||[]).map(d=>DIAS_SEM[d]).filter(Boolean); const sc=c.length?` (sin contar ${c.length>1?c.slice(0,-1).join(', ')+' y '+c[c.length-1]:c[0]})`:'';
-  return `1 sello al día con ${pal(n)} desde ${soles(n.monto_minimo)}.`+(n.visita_gratis?` Con ${n.meta_sellos-1} sellos, tu siguiente visita es gratis.`:` El premio se reclama el mismo día en caja; plazo máximo: ${n.premio_vigencia_dias} días${sc}.`)+` Si pasas ${n.dias_inactividad||40} días sin venir, tus sellos se reinician.`; }
+  return reglaSello(n)+'.'+(n.visita_gratis?` Con ${n.meta_sellos-1} sellos, tu siguiente visita es gratis.`:` El premio se reclama el mismo día en caja; plazo máximo: ${n.premio_vigencia_dias} días${sc}.`)+` Si pasas ${n.dias_inactividad||40} días sin venir, tus sellos se reinician.`; }
 const fechaLarga = d => new Date(d).toLocaleDateString('es-PE',{weekday:'long',day:'numeric',month:'long',timeZone:'America/Lima'});
 function mensajeSellos(s, meta, premio, w='compra', gratis=false){ const f=meta-s; if(premio && s===0) return `Completaste tu tarjeta: tu premio está listo. Tu próxima ${w} inicia una nueva.`; if(s===0) return `Tu primera ${w} suma tu primer sello.`; if(gratis && f===1) return '¡Tu próxima visita es gratis!'; if(gratis && f>1) return f===2?'Te falta 1 visita para tu visita gratis.':`Te faltan ${f-1} visitas para tu visita gratis.`; if(f===1) return 'Te falta 1 sello para tu premio.'; if(f<=0) return 'Completaste la tarjeta.'; return `Te faltan ${f} sellos para tu premio.`; }
 
@@ -625,7 +631,7 @@ async function vistaMaestro(){
   const clave = () => { const a='abcdefghjkmnpqrstuvwxyz23456789'; let c=''; const r=crypto.getRandomValues(new Uint32Array(8)); for(const x of r) c+=a[x%a.length]; return c; };
   const slugUsr = t => String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/^(el|la|los|las)\s+/,'').replace(/[^a-z0-9]+/g,'').slice(0,30);
   $('#nn_pw').value = clave();
-  const EJ_RUBRO = {restaurante:['Pollería Don Pepe','Ej. 1/4 de pollo + papas + gaseosa'], barberia:['Barbería El Patrón','Ej. 1 corte de cabello gratis'], otro:['Nombre del negocio','Ej. 1 servicio gratis']};
+  const EJ_RUBRO = {restaurante:['Pollería Don Pepe','Ej. 1/4 de pollo + papas + gaseosa'], barberia:['Barbería El Patrón','Ej. 1 corte de cabello gratis'], carwash:['Car Wash El Rayo','Ej. 1 lavado gratis'], otro:['Nombre del negocio','Ej. 1 servicio gratis']};
   $('#nn_rub').onchange=()=>{ const e=EJ_RUBRO[$('#nn_rub').value]; $('#nn_nom').placeholder=e[0]; $('#nn_pre').placeholder=e[1]; };
   let usrTocado=false; $('#nn_usr').oninput=()=>{ usrTocado=true; };
   $('#nn_nom').oninput=()=>{ if(!usrTocado) $('#nn_usr').value=slugUsr($('#nn_nom').value); };
@@ -966,8 +972,8 @@ function vRegistrar(){
     <div id="res" class="list"></div>
     <div id="nuevo" class="field hidden"><label for="nom">Cliente nuevo: nombre</label><input id="nom" placeholder="Nombre y apellido"></div>
     <div id="cli"></div>
-    <div class="field"><label for="monto">Monto de la ${pal()}</label><div class="money"><span>S/</span><input id="monto" type="text" inputmode="decimal" placeholder="0.00"></div>
-      <span class="hint" style="margin-top:6px">Desde ${soles(panel.negocio.monto_minimo)} suma 1 sello. Máximo 1 sello por cliente al día.</span></div>
+    <div class="field"><label for="monto">${sinMinimo(panel.negocio)?`Monto ${deLaCosa(panel.negocio)} (opcional)`:`Monto de la ${pal()}`}</label><div class="money"><span>S/</span><input id="monto" type="text" inputmode="decimal" placeholder="0.00"></div>
+      <span class="hint" style="margin-top:6px">${sinMinimo(panel.negocio)?`Cada ${cosa(panel.negocio)} suma 1 sello.`:`Desde ${soles(panel.negocio.monto_minimo)} suma 1 sello.`} Máximo 1 sello por cliente al día.</span></div>
     <div id="m" class="msg err hidden"></div>
     <button class="btn" id="go">Registrar ${pal()} y sumar sello</button>
     <div id="out"></div>
@@ -997,6 +1003,7 @@ function vRegistrar(){
       if(!clienteSel){ const q=cel.value.replace(/\D/g,''); if(q.length!==9) throw new Error('Escribe los 9 dígitos del celular y elige al cliente.'); const c = await rpc('buscar_o_crear_cliente',{p_nombre:$('#nom').value, p_celular:q}); clienteSel={id:c.id,nombre:c.nombre,celular:c.celular,token:c.token_tarjeta}; }
       let monto = parseFloat(String($('#monto').value).replace(',','.'));
       if(isNaN(monto) && estadoActual && estadoActual.cliente && estadoActual.cliente.id===clienteSel.id && estadoActual.negocio.visita_gratis && estadoActual.sellos===estadoActual.meta-1) monto = 0;
+      if(isNaN(monto) && sinMinimo(panel.negocio)) monto = 0;
       if(isNaN(monto)||monto<0) throw new Error(`Escribe el monto de la ${pal()}.`);
       const r = await rpc('registrar_compra',{p_cliente_id:clienteSel.id, p_monto:monto, ...per}); recordarPin(per);
       const link=`${BASE_URL}?t=${r.cliente.token}`; const wa=`https://wa.me/51${r.cliente.celular}?text=${encodeURIComponent(msgTarjeta(r.cliente.nombre, panel.negocio.nombre, link))}`;
