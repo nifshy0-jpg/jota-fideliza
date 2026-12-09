@@ -118,7 +118,7 @@ h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.04em;line-h
 
 /* tarjeta de Wallet */
 .pbox{container-type:inline-size}
-.wp{--bg:#0B1F4D;--fg:#fff;--ac:#F2B33D;display:flex;flex-direction:column;aspect-ratio:.69;border-radius:4.6cqw;padding:5cqw 5cqw 4.6cqw;background:var(--bg);color:var(--fg);overflow:hidden;font-family:var(--body);text-align:left;transition:background-color .35s ease,color .3s ease}
+.wp{--bg:#0B5BD3;--fg:#fff;--ac:#FFC83D;display:flex;flex-direction:column;aspect-ratio:.69;border-radius:4.6cqw;padding:5cqw 5cqw 4.6cqw;background:var(--bg);color:var(--fg);overflow:hidden;font-family:var(--body);text-align:left;transition:background-color .35s ease,color .3s ease}
 .wp small{display:block;font-size:3.1cqw;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ac);line-height:1.2}
 .wp-top{display:flex;justify-content:space-between;align-items:flex-start;gap:3cqw;min-height:11cqw}
 .wp-logo{display:flex;align-items:center;gap:2.4cqw;min-width:0;height:11cqw}
@@ -760,7 +760,7 @@ var tl=gsap.timeline({defaults:{ease:'power2.out'},scrollTrigger:{trigger:'.stag
 function sync(){var t=tl.time(),n=0,i;for(i=0;i<sts.length;i++)if(t>=stT[i]+.14)n++;cnt.textContent=n+'/'+sts.length;faltan(cap,sts.length-n);var k=0;for(i=1;i<4;i++)if(t>=cuts[i])k=i;chapter(k)}
 tl.eventCallback('onUpdate',sync);
 tl.fromTo(phone,{rotation:-7},{rotation:0,duration:.9,ease:'power2.inOut'},0)
- .fromTo(pass,{'--bg':'rgb(11,31,77)'},{'--bg':'rgb(200,30,30)',duration:.22,ease:'none'},.12).to(pass,{'--bg':'rgb(14,124,74)',duration:.22,ease:'none'},.38).to(pass,{'--bg':'rgb(11,31,77)',duration:.22,ease:'none'},.64)
+ .fromTo(pass,{'--bg':'rgb(11,91,211)'},{'--bg':'rgb(200,30,30)',duration:.22,ease:'none'},.12).to(pass,{'--bg':'rgb(14,124,74)',duration:.22,ease:'none'},.38).to(pass,{'--bg':'rgb(11,91,211)',duration:.22,ease:'none'},.64)
  .fromTo(pass,{yPercent:-9,scale:1.03},{yPercent:0,scale:1,duration:.6,ease:'power3.inOut'},.9)
  .fromTo('.w-head',{opacity:0,y:-10},{opacity:1,y:0,duration:.4},.9)
  .fromTo('.ghost',{opacity:0,yPercent:60},{opacity:1,yPercent:0,duration:.5,stagger:.1},.92)
