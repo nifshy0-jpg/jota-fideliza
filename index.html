@@ -69,23 +69,52 @@ h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.04em;line-h
 @media (hover:hover) and (pointer:fine){.nav-links a:hover,.nav-act .in:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}}
 
 /* inicio */
-.hero{position:relative;background:var(--blue);color:#fff;min-height:100vh;min-height:100svh;overflow:hidden;display:flex}
-.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1fr;align-content:start;padding-top:clamp(104px,15vh,150px);padding-bottom:0}
-.hero h1{margin-top:clamp(22px,3vh,34px);font-size:clamp(44px,12vw,84px);line-height:.94;letter-spacing:-.05em}
-.hero-sub{margin-top:22px;font-size:clamp(18px,1.6vw,22px);line-height:1.4;max-width:21em}
-.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.hero-card{position:relative;width:min(74vw,320px);margin:44px auto -70px;container-type:inline-size;transform:rotate(-5deg)}
+.hero{position:relative;background:var(--blue);color:#fff;min-height:100vh;min-height:100svh;overflow:hidden;display:flex;align-items:center}
+.hero .wrap{position:relative;z-index:3;padding-top:96px;padding-bottom:44px}
+.hero-in{display:flex;flex-direction:column;align-items:center;text-align:center}
+.hero h1{font-size:clamp(40px,4.4vw,66px);line-height:.96;letter-spacing:-.05em}
+.hero-sub{margin-top:clamp(18px,2.6vh,28px);font-size:clamp(18px,1.6vw,21px);line-height:1.4;max-width:24em}
+.hero-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:clamp(18px,2.6vh,28px)}
+.scene{position:relative;display:grid;place-items:center;margin-top:clamp(14px,2.4vh,26px)}
+.hero .logo-box{width:min(84vw,calc((100vh - 470px)*1.56),620px);width:min(84vw,calc((100svh - 470px)*1.56),620px);min-width:240px}
+.fl{position:absolute;z-index:2}
+.f-card{right:calc(100% + 26px);top:34%}.f-chat{left:calc(100% + 18px);top:0}.f-voz{left:calc(100% + 22px);bottom:6%}
+.hc{width:214px;padding:14px 15px 15px;border-radius:20px;background:#fff;color:var(--ink);text-align:left;box-shadow:0 30px 50px -22px rgba(3,22,66,.85)}
+.hc-t{display:flex;align-items:center;justify-content:space-between;font-family:var(--display);font-weight:800;font-size:15px;letter-spacing:-.02em}
+.hc-t span{font-size:13px;color:var(--blue);font-variant-numeric:tabular-nums}
+.hc p{margin-top:3px;font-size:11.5px;color:var(--mute)}
+.hc-s{display:flex;gap:6px;margin-top:11px}
+.hc-s i{position:relative;flex:1;aspect-ratio:1;border-radius:50%;box-shadow:inset 0 0 0 2px #C9DBF7}
+.hc-s i.on{background:var(--blue);box-shadow:none}
+.hc-s i.on::after{content:"";position:absolute;left:34%;top:22%;width:28%;height:46%;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(42deg)}
+.hc-s i.pop{animation:hPop 4.5s var(--out) infinite}
+@keyframes hPop{0%,7%{transform:scale(0)}15%{transform:scale(1.3)}23%,100%{transform:scale(1)}}
+.hc-s i.g{box-shadow:inset 0 0 0 2px var(--gold);background:#FFF6E0}
+.hc-s i.g::after{content:"";position:absolute;inset:30%;border-radius:3px;background:var(--gold)}
+.hb{display:grid;gap:8px;width:226px;font-size:13.5px;line-height:1.3;text-align:left}
+.hb p{padding:10px 13px;max-width:92%}
+.hb .u{justify-self:end;border-radius:17px 17px 5px 17px;background:var(--ink);color:#fff}
+.hb .a{border-radius:17px 17px 17px 5px;background:#fff;color:var(--ink);font-weight:600;box-shadow:0 24px 40px -20px rgba(3,22,66,.8)}
+.hv{display:flex;align-items:center;gap:11px;height:54px;padding:0 20px 0 16px;border-radius:999px;background:var(--ultra);color:#fff;white-space:nowrap;box-shadow:0 24px 40px -18px rgba(40,10,120,.9)}
+.hv b{font-family:var(--display);font-weight:800;font-size:15px;letter-spacing:-.02em}
+.hv small{font-size:12.5px}
+.u-wave{display:flex;align-items:center;gap:3px;height:24px}
+.u-wave i{width:3.5px;height:100%;border-radius:3px;background:#fff;animation:uWave 1.05s ease-in-out infinite}
+.u-wave i:nth-child(1){animation-delay:-.9s}.u-wave i:nth-child(2){animation-delay:-.45s}.u-wave i:nth-child(3){animation-delay:-.15s}.u-wave i:nth-child(4){animation-delay:-.7s}.u-wave i:nth-child(5){animation-delay:-.3s}
+@keyframes uWave{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+@media (max-width:1240px){.fl{zoom:.8}}
+@media (max-width:860px){.scene{margin:96px 0 96px}.fl{zoom:.66}.f-card{left:-5%;right:auto;top:100%;bottom:auto;margin-top:16px}.f-chat{left:auto;right:-3%;top:auto;bottom:100%;margin-bottom:12px}.f-voz{left:auto;right:-3%;top:100%;bottom:auto;margin-top:34px}.hero h1{font-size:clamp(28px,8.4vw,54px)}}
 .snow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1;display:none}
 [data-xmas] .snow{display:block}
 .snow i{position:absolute;top:-3vh;border-radius:50%;background:#fff;animation:xSnow linear infinite}
 @keyframes xSnow{to{transform:translate3d(var(--dx,0),106vh,0)}}
-@media (min-width:940px){
-.hero .wrap{grid-template-columns:minmax(0,1fr) clamp(300px,26vw,380px);column-gap:clamp(30px,5vw,90px);align-items:center;align-content:center;padding-top:92px;padding-bottom:36px}
-.hero h1{font-size:clamp(52px,5.6vw,88px)}
-.hero-txt{padding-top:4px}
-.hero-card{width:100%;margin:0}
-.hero .logo-box{width:min(100%,calc((100vh - 450px)*1.56),620px);width:min(100%,calc((100svh - 450px)*1.56),620px);min-width:340px}
-}
+.orn{position:absolute;top:64px;z-index:2;width:34px;pointer-events:none;transform-origin:50% 0;animation:xSwing 4.6s ease-in-out infinite alternate;display:none}
+[data-xmas] .orn{display:block}
+@keyframes xSwing{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.orn::before{content:"";display:block;width:1.5px;height:var(--h,90px);margin:0 auto;background:rgba(255,255,255,.6)}
+.orn b{display:block;width:10px;height:7px;margin:0 auto -2px;border-radius:2px 2px 0 0;background:#F2C14E}
+.orn i{display:block;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.85) 0 9%,var(--c1) 30%,var(--c2) 100%);box-shadow:0 14px 22px -10px rgba(2,14,48,.8)}
+@media (max-width:700px){.orn{width:24px}.orn i{width:24px;height:24px}.orn b{width:8px;height:6px}.orn::before{height:calc(var(--h,90px)*.22)}[data-xmas] .orn.o2{display:none}}
 
 /* tarjeta de Wallet */
 .pbox{container-type:inline-size}
@@ -395,17 +424,18 @@ footer .copy{margin-left:auto;color:#C9D6EE}
 <main>
 <section class="hero" id="inicio">
   <div class="snow" id="snow" aria-hidden="true"></div>
-  <div class="wrap">
-    <div class="hero-l">
-      <div class="logo-box" aria-hidden="true"><div class="logo3d" id="logo3d"><svg class="logo" viewBox="-6 -6 449.7 288.7"><g class="lg-ch l1" data-cx="144.0" data-by="159.8"><use href="#y0"/></g><g class="lg-ch l1" data-cx="232.5" data-by="159.8"><use href="#y1"/></g><g class="lg-ch l1" data-cx="300.8" data-by="159.8"><use href="#y2"/></g><g class="lg-ch l2" data-cx="19.0" data-by="265.7"><use href="#y3"/></g><g class="lg-ch l2" data-cx="65.0" data-by="266.3"><use href="#y4"/></g><g class="lg-ch l2" data-cx="109.2" data-by="265.7"><use href="#y5"/></g><g class="lg-ch l2" data-cx="150.4" data-by="265.7"><use href="#y6"/></g><g class="lg-ch l2" data-cx="194.2" data-by="265.7"><use href="#y7"/></g><g class="lg-ch l2" data-cx="237.5" data-by="265.7"><use href="#y8"/></g><g class="lg-ch l2" data-cx="282.9" data-by="265.7"><use href="#y9"/></g><g class="lg-ch l2" data-cx="328.6" data-by="266.3"><use href="#y10"/></g><g class="lg-ch l2 dot" data-cx="363.8" data-by="265.6"><use href="#y11"/></g><g class="lg-ch l2 dot" data-cx="389.6" data-by="265.6"><use href="#y12"/></g><g class="lg-ch l2 dot" data-cx="415.4" data-by="265.6"><use href="#y13"/></g></svg><div class="hat"><svg viewBox="0 0 100 90"><path d="M10 70C18 32 44 8 78 10c11 2 17 15 14 31-8-11-18-12-22-4 6 13 10 23 12 33Z" fill="#E0242F"/><path d="M10 70C18 32 44 8 78 10c-22 6-38 26-44 60Z" fill="#B3151F" opacity=".55"/><rect x="3" y="62" width="86" height="21" rx="10.5" fill="#fff"/><circle cx="92" cy="43" r="9.5" fill="#fff"/></svg></div></div></div>
-      <h1><span class="ln"><span>Haz que tus clientes</span></span><span class="ln"><span>vuelvan.</span></span></h1>
-      <div class="hero-txt">
-        <p class="hero-sub">Sellos digitales, página web e inteligencia artificial para tu negocio.</p>
-        <div class="hero-cta"><a class="btn b-white" href="https://wa.me/51977651675?text=Hola,%20quiero%20info%20de%20YA!%20VOLVER%C3%81S" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><use href="#i-wa"/></svg>Escríbenos por WhatsApp</a><a class="btn b-line" href="#planes">Ver planes y precios</a></div>
-      </div>
+  <div class="orn" aria-hidden="true" style="left:calc(3.5% - 17px);--h:132px;--c1:#FF6B6B;--c2:#C4161C;animation-delay:0s"><b></b><i></i></div><div class="orn o2" aria-hidden="true" style="left:calc(8.5% - 17px);--h:86px;--c1:#FFE08A;--c2:#D99A12;animation-delay:-1.6s"><b></b><i></i></div><div class="orn o2" aria-hidden="true" style="left:calc(91.5% - 17px);--h:96px;--c1:#7BE0A2;--c2:#12803F;animation-delay:-.8s"><b></b><i></i></div><div class="orn" aria-hidden="true" style="left:calc(96.5% - 17px);--h:150px;--c1:#FFFFFF;--c2:#B9CCF2;animation-delay:-2.4s"><b></b><i></i></div>
+  <div class="wrap"><div class="hero-in">
+    <h1><span class="ln"><span>Haz que tus clientes</span></span><span class="ln"><span>vuelvan.</span></span></h1>
+    <div class="scene" aria-hidden="true">
+      <div class="logo-box"><div class="logo3d" id="logo3d"><svg class="logo" viewBox="-6 -6 449.7 288.7"><g class="lg-ch l1" data-cx="144.0" data-by="159.8"><use href="#y0"/></g><g class="lg-ch l1" data-cx="232.5" data-by="159.8"><use href="#y1"/></g><g class="lg-ch l1" data-cx="300.8" data-by="159.8"><use href="#y2"/></g><g class="lg-ch l2" data-cx="19.0" data-by="265.7"><use href="#y3"/></g><g class="lg-ch l2" data-cx="65.0" data-by="266.3"><use href="#y4"/></g><g class="lg-ch l2" data-cx="109.2" data-by="265.7"><use href="#y5"/></g><g class="lg-ch l2" data-cx="150.4" data-by="265.7"><use href="#y6"/></g><g class="lg-ch l2" data-cx="194.2" data-by="265.7"><use href="#y7"/></g><g class="lg-ch l2" data-cx="237.5" data-by="265.7"><use href="#y8"/></g><g class="lg-ch l2" data-cx="282.9" data-by="265.7"><use href="#y9"/></g><g class="lg-ch l2" data-cx="328.6" data-by="266.3"><use href="#y10"/></g><g class="lg-ch l2 dot" data-cx="363.8" data-by="265.6"><use href="#y11"/></g><g class="lg-ch l2 dot" data-cx="389.6" data-by="265.6"><use href="#y12"/></g><g class="lg-ch l2 dot" data-cx="415.4" data-by="265.6"><use href="#y13"/></g></svg><div class="hat"><svg viewBox="0 0 100 90"><path d="M10 70C18 32 44 8 78 10c11 2 17 15 14 31-8-11-18-12-22-4 6 13 10 23 12 33Z" fill="#E0242F"/><path d="M10 70C18 32 44 8 78 10c-22 6-38 26-44 60Z" fill="#B3151F" opacity=".55"/><rect x="3" y="62" width="86" height="21" rx="10.5" fill="#fff"/><circle cx="92" cy="43" r="9.5" fill="#fff"/></svg></div></div></div>
+      <div class="fl f-card" data-mp="-40"><div class="fl-i"><div class="hc"><div class="hc-t"><b>Tu Negocio</b><span>5/6</span></div><p>Tu premio al juntar 6 sellos</p><div class="hc-s"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on pop"></i><i class="g"></i></div></div></div></div>
+      <div class="fl f-chat" data-mp="48"><div class="fl-i"><div class="hb"><p class="u">¿Tienen cita para hoy?</p><p class="a">Sí, a las 4 p. m. ¿Te la separo?</p></div></div></div>
+      <div class="fl f-voz" data-mp="30"><div class="fl-i"><div class="hv"><span class="u-wave"><i></i><i></i><i></i><i></i><i></i></span><b>Valeria</b><small>hablando…</small></div></div></div>
     </div>
-    <div class="hero-card" id="heroCard" aria-hidden="true"><div class="wp" id="hPass"><div class="wp-top"><div class="wp-logo"><b>Tu Negocio</b></div><div class="wp-s"><small>Sellos</small><span id="hCnt">0/6</span></div></div><p class="wp-eye">Tu premio al juntar 6 sellos</p><p class="wp-prize">Tu premio</p><div class="wp-row"><div class="st"><i>1</i><b><svg viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg></b><u></u></div><div class="st"><i>2</i><b><svg viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg></b><u></u></div><div class="st"><i>3</i><b><svg viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg></b><u></u></div><div class="st"><i>4</i><b><svg viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg></b><u></u></div><div class="st"><i>5</i><b><svg viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg></b><u></u></div><div class="st"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.500h18V12H3zM4.500 13h6.750v8H6.500a2 2 0 0 1-2-2zM12.750 13h6.750v6a2 2 0 0 1-2 2h-4.750zM11.250 8.500h1.500V7.200c0-1.900 1.300-3.700 3.200-3.700 1.400 0 2.300 1 2.300 2.200 0 1.400-1.200 2.300-2.700 2.300h-2.800zM12.750 8.500h-1.500V7.200c0-1.900-1.300-3.700-3.200-3.700-1.400 0-2.300 1-2.300 2.200 0 1.400 1.200 2.300 2.700 2.300h2.800z"/></svg></i><b><svg viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg></b><u></u></div></div><p class="wp-cap" id="hCap">Te faltan 6 sellos para tu premio</p><div class="wp-f"><div><small>Cliente</small><span>Rosa</span></div><div class="r"><small>Última visita</small><span class="hoy">hoy</span></div></div><div class="wp-f"><div><small>Invita a un amigo</small><span>Gana 1 sello extra</span></div></div><div class="wp-qr"><div class="qr" id="hQr"></div><small>EJEMPLO</small></div></div></div>
-  </div>
+    <p class="hero-sub">Sellos digitales, página web e inteligencia artificial para tu negocio.</p>
+    <div class="hero-cta"><a class="btn b-white" href="https://wa.me/51977651675?text=Hola,%20quiero%20info%20de%20YA!%20VOLVER%C3%81S" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><use href="#i-wa"/></svg>Escríbenos por WhatsApp</a><a class="btn b-line" href="#planes">Ver planes y precios</a></div>
+  </div></div>
 </section>
 
 <section class="demo" id="tarjeta" aria-label="Cómo junta sellos tu cliente">
@@ -696,24 +726,24 @@ dots.to(d,{y:-17,duration:.2,ease:'power2.out'},k*.13).to(d,{y:0,duration:.42,ea
 gsap.set(box,{rotationY:-14,rotationX:6});return dots}
 var lbox=$('#logo3d'),lvai=null,ldots=vol(lbox),lready=false;
 function logoListo(){lready=true;ldots.play();lvai=gsap.to(lbox,{rotationY:14,duration:6,ease:'sine.inOut',yoyo:true,repeat:-1});
-gsap.to('.logo-box',{y:-10,duration:3.6,ease:'sine.inOut',yoyo:true,repeat:-1});
+gsap.to('.hero .logo-box',{y:-10,duration:3.6,ease:'sine.inOut',yoyo:true,repeat:-1});
 if(matchMedia('(hover:hover) and (pointer:fine)').matches){var rx=gsap.quickTo(lbox,'rotationX',{duration:.7,ease:'power3.out'}),ry=gsap.quickTo(lbox,'rotationY',{duration:.7,ease:'power3.out'});
-$('.hero').addEventListener('pointermove',function(e){if(lvai){lvai.kill();lvai=null}rx(-(e.clientY/innerHeight-.5)*20);ry((e.clientX/innerWidth-.5)*36)})}}
+var fls=$$('.hero .fl').map(function(b){return{x:gsap.quickTo(b,'x',{duration:1,ease:'power3.out'}),y:gsap.quickTo(b,'y',{duration:1,ease:'power3.out'}),m:+b.dataset.mp}});
+$('.hero').addEventListener('pointermove',function(e){if(lvai){lvai.kill();lvai=null}var px=e.clientX/innerWidth-.5,py=e.clientY/innerHeight-.5;rx(-py*20);ry(px*36);fls.forEach(function(b){b.x(px*b.m);b.y(py*b.m)})})}}
 ScrollTrigger.create({trigger:'.hero',start:'top top',end:'bottom top',onToggle:function(s){if(!lready)return;if(s.isActive){ldots.play();if(lvai)lvai.play()}else{ldots.pause();if(lvai)lvai.pause()}}});
 
 /* inicio */
-(function(){var hp=$('#hPass'),hs=$$('.st',hp),hCnt=$('#hCnt'),hCap=$('#hCap');
-gsap.set('.hero h1 .ln>span',{yPercent:112});
+(function(){gsap.set('.hero h1 .ln>span',{yPercent:112});
 var tl=gsap.timeline({delay:.1});
 tl.to('.hero h1 .ln>span',{yPercent:0,duration:1.05,stagger:.13,ease:'power4.out'},0)
  .from('#nav',{yPercent:-100,duration:.8},0)
- .from('.hero-sub',{y:24,opacity:0,duration:.8},.45)
- .from('.hero-cta .btn',{y:24,opacity:0,duration:.7,stagger:.08,clearProps:'transform,opacity'},.55)
- .from(hp,{yPercent:55,rotation:9,opacity:0,duration:1.2,ease:'power4.out'},.35)
- .from(lbox,{rotationX:-80,rotationY:-40,scale:.45,opacity:0,duration:1.6,ease:'elastic.out(1,.6)',onComplete:logoListo},.05);
-[0,1,2,3].forEach(function(i){tl.add(function(){estampa(hs[i],hp);hCnt.textContent=(i+1)+'/6';faltan(hCap,5-i)},1.35+i*.34)});
-gsap.to('#heroCard',{y:-110,rotation:-1,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:.4}});
-gsap.to('.hero-l',{y:-60,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:.4}})})();
+ .from(lbox,{rotationX:-80,rotationY:-40,scale:.45,opacity:0,duration:1.6,ease:'elastic.out(1,.6)',onComplete:logoListo},.3)
+ .from('.hero .fl',{scale:0,opacity:0,duration:.9,stagger:.13,ease:'back.out(1.9)'},.95)
+ .from('.hero-sub',{y:24,opacity:0,duration:.8},1.1)
+ .from('.hero-cta .btn',{y:24,opacity:0,duration:.7,stagger:.08,clearProps:'transform,opacity'},1.2);
+$$('.hero .fl-i').forEach(function(f,k){gsap.to(f,{y:k%2?12:-12,rotation:k%2?-1.5:1.5,duration:3.2+k*.7,ease:'sine.inOut',yoyo:true,repeat:-1})});
+gsap.to('.hero h1,.hero-sub,.hero-cta',{y:-50,opacity:0,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:.4}});
+$$('.hero .fl-i').forEach(function(b,k){gsap.to(b.parentNode,{yPercent:-60-k*45,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}})})})();
 
 /* títulos: palabra por palabra */
 $$('.h2,.close h2').forEach(function(h){h.innerHTML=h.textContent.trim().split(/\s+/).map(function(w){return '<span class="wm"><span class="w">'+w+'</span></span>'}).join(' ');
