@@ -89,8 +89,8 @@ const DIAS = ["", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado
 function reglas(n: Estado["negocio"]) {
   const cerrado = (n.dias_cerrado || []).map((d) => DIAS[d]).filter(Boolean);
   const sinContar = cerrado.length ? ` (sin contar ${cerrado.length > 1 ? cerrado.slice(0, -1).join(", ") + " y " + cerrado[cerrado.length - 1] : cerrado[0]})` : "";
-  // Sin monto mínimo (ej. car wash: 1 sello por lavado) la regla no menciona soles
-  return (Number(n.monto_minimo) > 0 ? `1 sello al día con ${palabra(n)} desde ${soles(n.monto_minimo)}.` : `1 sello por ${n.rubro === "carwash" ? "lavado" : palabra(n)} (máximo 1 al día).`) +
+  // Sin monto mínimo, o en car wash (su tarjeta nunca muestra el mínimo), la regla no menciona soles
+  return (Number(n.monto_minimo) > 0 && n.rubro !== "carwash" ? `1 sello al día con ${palabra(n)} desde ${soles(n.monto_minimo)}.` : `1 sello por ${n.rubro === "carwash" ? "lavado" : palabra(n)} (máximo 1 al día).`) +
     (n.visita_gratis ? ` Con ${n.meta_sellos - 1} sellos, tu siguiente visita es gratis.` : ` El premio se reclama el mismo día en caja; plazo máximo: ${n.premio_vigencia_dias} días${sinContar}.`) +
     ` Si pasas ${n.dias_inactividad ?? 40} días sin venir, tus sellos se reinician.`;
 }

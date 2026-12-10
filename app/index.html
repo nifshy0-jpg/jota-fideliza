@@ -181,7 +181,8 @@ const pal = n => ['barberia','carwash'].includes(rubroDe(n)) ? 'visita' : 'compr
 const sinMinimo = n => !(Number(n&&n.monto_minimo)>0);
 const cosa = n => rubroDe(n)==='carwash' ? 'lavado' : pal(n);
 const deLaCosa = n => rubroDe(n)==='carwash' ? 'del lavado' : 'de la '+pal(n);
-const reglaSello = n => sinMinimo(n) ? `1 sello por ${cosa(n)} (máximo 1 al día)` : `1 sello al día con ${pal(n)} desde ${soles(n.monto_minimo)}`;
+// En car wash la tarjeta del cliente nunca muestra el monto mínimo (el mínimo sigue valiendo en caja)
+const reglaSello = n => (sinMinimo(n) || rubroDe(n)==='carwash') ? `1 sello por ${cosa(n)} (máximo 1 al día)` : `1 sello al día con ${pal(n)} desde ${soles(n.monto_minimo)}`;
 const Pal = n => { const w=pal(n); return w[0].toUpperCase()+w.slice(1); };
 const fecha = d => new Date(d).toLocaleDateString('es-PE',{day:'2-digit',month:'short'});
 const fechaHora = d => new Date(d).toLocaleString('es-PE',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',hour12:false}).replace(',','');
