@@ -653,6 +653,11 @@ async function vistaMaestro(){
 }
 
 const ROL={dueno:'Dueño', caja:'Caja', mesero:'Empleado'};
+// Cada negocio llama a su personal como quiere («cargo») y el dueño decide qué permisos extra tiene cada persona
+const cargoDe = p => (p && p.cargo) || ROL[p && p.rol] || '';
+const PERMISOS = {anular:'Ver el historial y anular sellos de otros', reportes:'Ver los resultados del negocio', asistencia:'Ver la asistencia del personal'};
+const puede = k => !!panel && ((panel.rol || (panel.es_admin?'dueno':'mesero'))==='dueno' || !!(panel.yo && (panel.yo.permisos||[]).includes(k)));
+const CARGO_EJ = {carwash:'Supervisora, Lavador…', barberia:'Barbero, Recepción…'};
 const horaCorta = t => new Date(t).toLocaleTimeString('es-PE',{hour:'numeric',minute:'2-digit'});
 function render(){
   if(!panel) return vistaLogin();
@@ -663,6 +668,7 @@ function render(){
   const T={registrar:[icon.plus,'Registrar',vRegistrar], canjear:[icon.gift,'Canjear',vCanjear], historial:[icon.clock,'Historial',vHistorial],
     resultados:[icon.stats,'Resultados',vResultados], ajustes:[icon.panel,'Ajustes',vPanel], qr:[icon.qr,'QR clientes',vQR], cuadre:[icon.stats,'Cuadre',vCuadre], pedidos:[icon.carta,'Pedidos',vPedidos]};
   const tabs = rol==='dueno' ? ['registrar','canjear','historial','resultados','ajustes'] : rol==='caja' ? ['registrar','canjear','qr','cuadre'] : ['registrar','canjear','qr'];
+  if(rol!=='dueno'){ if(puede('anular')) tabs.push('historial'); if(puede('reportes')||puede('asistencia')) tabs.push('resultados'); }
   // Plan con pedidos: el mozo y la caja empiezan por ahí
   if(n.pedidos_activo){ if(rol==='dueno') tabs.splice(1,0,'pedidos'); else tabs.unshift('pedidos'); }
   clearInterval(pedTimer);
@@ -689,7 +695,7 @@ function vistaTurno(){
   const n=panel.negocio;
   app.innerHTML=`<div class="screen" style="justify-content:center;gap:22px;padding-bottom:40px">
     <div class="center">${n.logo_url?`<img class="logo" src="${esc(n.logo_url)}" alt="${esc(n.nombre)}">`:`<h2>${esc(n.nombre)}</h2>`}</div>
-    <div class="center"><h1>Hola, ${esc(primerNombre(panel.yo.nombre))}</h1><p class="sub" style="margin-top:6px">${ROL[panel.yo.rol]||''} · ${esc(panel.yo.usuario||'')}</p></div>
+    <div class="center"><h1>Hola, ${esc(primerNombre(panel.yo.nombre))}</h1><p class="sub" style="margin-top:6px">${esc(cargoDe(panel.yo))} · ${esc(panel.yo.usuario||'')}</p></div>
     <button class="btn" id="empT">Empezar mi turno</button>
     <div id="mt" class="msg err hidden"></div>
     <button class="btn danger" id="noSoy">No soy ${esc(primerNombre(panel.yo.nombre))} · Salir</button>
@@ -716,15 +722,16 @@ async function vCuadre(){
 
 // ----- Resultados (dueño): estadísticas + alertas + asistencia -----
 function vResultados(){
-  vEstadisticas(); $('#titulo').textContent='Resultados';
+  if(puede('reportes')) vEstadisticas(); else $('#vista').innerHTML=`<div style="display:flex;flex-direction:column;gap:16px"></div>`;
+  $('#titulo').textContent='Resultados';
   const box=$('#vista').firstElementChild;
   box.insertAdjacentHTML('afterbegin', `<div id="alertas"></div>`);
-  box.insertAdjacentHTML('beforeend', `<div class="card" style="gap:10px"><div class="row" style="justify-content:space-between"><h3>Asistencia</h3><span class="hint" style="color:var(--crema)">Últimos 7 días</span></div><div id="asis" class="list"><div class="skeleton"></div></div></div>`);
+  if(puede('asistencia')) box.insertAdjacentHTML('beforeend', `<div class="card" style="gap:10px"><div class="row" style="justify-content:space-between"><h3>Asistencia</h3><span class="hint" style="color:var(--crema)">Últimos 7 días</span></div><div id="asis" class="list"><div class="skeleton"></div></div></div>`);
   rpc('alertas_dueno').then(al=>{ if(!al.length||!$('#alertas')) return;
     $('#alertas').innerHTML=`<div class="card" style="gap:8px;border:1.5px solid #B3473A"><h3>Alertas</h3>${al.map(a=>`<div style="font-size:13.5px;font-weight:600">${a.tipo==='acceso_bloqueado'?`Alguien puso mal el PIN de <b>${esc(a.nombre||'')}</b> 5 veces (${fecha(a.fecha)}, ${horaCorta(a.fecha)}). Se bloqueó 15 minutos.`:`<b>${esc(a.nombre||'')}</b> no marcó su salida el ${fecha(a.fecha)}.`}</div>`).join('')}</div>`; }).catch(()=>{});
-  rpc('asistencia',{}).then(l=>{ if(!$('#asis')) return;
+  if(puede('asistencia')) rpc('asistencia',{}).then(l=>{ if(!$('#asis')) return;
     const dur=(a,b)=>{ const m=Math.round((new Date(b)-new Date(a))/60000); return `${Math.floor(m/60)} h ${String(m%60).padStart(2,'0')} min`; };
-    $('#asis').innerHTML = l.length ? l.map(t=>`<div class="item" style="padding:10px 12px;align-items:flex-start"><div class="avatar">${ini(t.nombre)}</div><div class="grow"><div class="t">${esc(t.nombre)} <span class="hint" style="color:var(--crema);font-weight:600">· ${ROL[t.rol]||''}</span></div>
+    $('#asis').innerHTML = l.length ? l.map(t=>`<div class="item" style="padding:10px 12px;align-items:flex-start"><div class="avatar">${ini(t.nombre)}</div><div class="grow"><div class="t">${esc(t.nombre)} <span class="hint" style="color:var(--crema);font-weight:600">· ${esc(t.cargo||ROL[t.rol]||'')}</span></div>
       <div class="s">${fecha(t.inicio)} · entrada ${horaCorta(t.inicio)} · ${t.abierto?'<b>trabajando ahora</b>':t.fin?`salida ${horaCorta(t.fin)} · ${dur(t.inicio,t.fin)}`:'<b style="color:#FFB4A8">salida no marcada</b>'}</div>
       <div class="s">${t.ventas} venta${t.ventas==1?'':'s'} · ${soles(t.monto)}</div></div></div>`).join('') : '<p class="hint">Aún no hay turnos registrados.</p>'; }).catch(e=>{ if($('#asis')) $('#asis').innerHTML=`<div class="msg err">${esc(e.message)}</div>`; });
 }
@@ -1140,6 +1147,7 @@ function bloqueClienteMes(cm, podio, ga){
 }
 function enlazarClienteMes(){
   const f=$('#cm_f'); if(!f) return;
+  if(!panel.es_admin){ if($('#cm_edit')) $('#cm_edit').classList.add('hidden'); return; }
   $('#cm_edit').onclick=()=>{ f.classList.remove('hidden'); $('#cm_edit').classList.add('hidden'); $('#cm_in').focus(); };
   $('#cm_no').onclick=()=>{ f.classList.add('hidden'); $('#cm_edit').classList.remove('hidden'); };
   f.onsubmit=async ev=>{ ev.preventDefault(); const b=f.querySelector('button[type=submit]'); b.disabled=true;
@@ -1199,10 +1207,12 @@ function vPanel(){
       <div class="list" id="pl">${panel.personal.map(itemPersona).join('')}</div>
       <form id="fp" class="hidden" style="display:flex;flex-direction:column;gap:10px"><input type="hidden" id="p_id">
         <div class="field"><label for="pn">Nombre</label><input id="pn" required maxlength="40" placeholder="Pepito Pérez"></div>
-        <div class="row"><div class="field grow"><label for="pr">Rol</label><select id="pr"><option value="mesero">Empleado</option><option value="caja">Caja</option><option value="dueno">Dueño</option></select></div>
+        <div class="row"><div class="field grow"><label for="pr">Nivel de acceso</label><select id="pr"><option value="mesero">Empleado</option><option value="caja">Caja</option><option value="dueno">Dueño</option></select></div>
           <div class="field grow"><label for="pu">Usuario</label><input id="pu" required autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="pepito.chacombo"></div></div>
+        <div class="field"><label for="pc">Cargo (como le dicen en tu negocio)</label><input id="pc" maxlength="30" placeholder="${CARGO_EJ[rubroDe(n)]||'Mozo, Cajera, Encargada…'}"></div>
         <div class="field"><label for="pp" id="ppl">PIN (4 números)</label><input id="pp" type="text" autocomplete="off" inputmode="numeric" maxlength="4" placeholder="4821"></div>
         <p class="hint" id="pph" style="color:var(--crema)">Empleado: Registrar, Canjear y QR. Caja: además el cuadre del día. Dueño: todo.</p>
+        <div id="pperm" style="display:flex;flex-direction:column;gap:10px"><span class="hint" style="color:var(--crema);font-weight:700">Permisos extra para esta persona (opcional)</span>${Object.entries(PERMISOS).map(([k,t])=>`<label style="display:flex;gap:10px;align-items:center;font-size:14px;font-weight:600;margin:0;cursor:pointer"><input type="checkbox" data-perm="${k}" style="width:20px;height:20px;flex-shrink:0;padding:0;accent-color:var(--amarillo)">${t}</label>`).join('')}</div>
         <div id="mp" class="msg err hidden"></div>
         <div class="row"><button class="btn sm" type="submit">Guardar</button><button class="btn sm danger" type="button" id="pcan">Cancelar</button></div></form>
     </div>
@@ -1242,22 +1252,24 @@ const slugTxt = t => String(t||'').toLowerCase().normalize('NFD').replace(/[̀-�
 function itemPersona(p){
   const chips=[p.es_yo?'<span class="chip y">Tú</span>':'', p.bloqueado?'<span class="chip" style="background:#7A1F17;color:#FFD0CA">Bloqueado</span>':'', p.activo?'':'<span class="chip">Inactivo</span>'].join('');
   const bt=(attr,txt,cls='danger')=>`<button class="btn sm ${cls}" ${attr} style="height:34px;width:auto;padding:0 10px;font-size:12.5px">${txt}</button>`;
-  return `<div class="item" style="flex-wrap:wrap;gap:10px"><div class="avatar" style="${p.activo?'':'opacity:.4'}">${ini(p.nombre)}</div><div class="grow" style="min-width:140px"><div class="t">${esc(p.nombre)} ${chips}</div><div class="s">${ROL[p.rol]||p.rol} · ${p.usuario?esc(p.usuario):'sin usuario'}</div></div>
+  return `<div class="item" style="flex-wrap:wrap;gap:10px"><div class="avatar" style="${p.activo?'':'opacity:.4'}">${ini(p.nombre)}</div><div class="grow" style="min-width:140px"><div class="t">${esc(p.nombre)} ${chips}</div><div class="s">${esc(cargoDe(p)||p.rol)}${p.cargo&&p.rol!=='dueno'?` (${ROL[p.rol]})`:''} · ${p.usuario?esc(p.usuario):'sin usuario'}${(p.permisos||[]).length?` · ${p.permisos.length} permiso${p.permisos.length==1?'':'s'} extra`:''}</div></div>
     <div class="row" style="gap:6px">${bt(`data-edit="${p.id}"`,'Editar','ghost')}${p.bloqueado?bt(`data-desb="${p.id}"`,'Desbloquear','ghost'):''}${p.es_yo?'':bt(`data-tog="${p.id}" data-act="${p.activo}"`,p.activo?'Desactivar':'Activar')}</div></div>`;
 }
 function enlazarPersonal(){
   const f=$('#fp'), pr=$('#pr'), pp=$('#pp'), pu=$('#pu'), pn=$('#pn'); let usrTocado=false, editando=null;
   const sufijo = slugTxt((panel.personal.find(p=>p.rol==='dueno'&&p.usuario&&!p.usuario.includes('.'))||{}).usuario || panel.negocio.nombre);
-  const modoCred=()=>{ const d=pr.value==='dueno'; $('#ppl').textContent= d?'Contraseña (mínimo 6)':'PIN (4 números)'; pp.inputMode=d?'text':'numeric'; pp.maxLength=d?64:4;
+  const modoCred=()=>{ const d=pr.value==='dueno'; $('#ppl').textContent= d?'Contraseña (mínimo 6)':'PIN (4 números)'; pp.inputMode=d?'text':'numeric'; pp.maxLength=d?64:4; $('#pperm').style.display=d?'none':'flex';
     const cambia = editando && ((editando.rol==='dueno')!==d); pp.placeholder = editando && !cambia ? 'Déjalo vacío para no cambiarlo' : (d?'Mínimo 6 caracteres':'4821'); };
   const abrir=(p)=>{ editando=p||null; f.reset(); $('#p_id').value=p?p.id:''; usrTocado=!!p; $('#mp').classList.add('hidden');
-    if(p){ pn.value=p.nombre; pr.value=p.rol; pu.value=p.usuario||''; } modoCred(); f.classList.remove('hidden'); pn.focus(); };
+    if(p){ pn.value=p.nombre; pr.value=p.rol; pu.value=p.usuario||''; $('#pc').value=p.cargo||''; f.querySelectorAll('[data-perm]').forEach(c=>{ c.checked=(p.permisos||[]).includes(c.dataset.perm); }); } modoCred(); f.classList.remove('hidden'); pn.focus(); };
   $('#addp').onclick=()=>abrir(null); $('#pcan').onclick=()=>{ f.classList.add('hidden'); };
   pn.oninput=()=>{ if(!usrTocado) pu.value = (slugTxt(pn.value.split(' ')[0])||'') + (sufijo?'.'+sufijo:''); };
   pu.oninput=()=>{ usrTocado=true; }; pr.onchange=modoCred;
   f.onsubmit=async ev=>{ ev.preventDefault(); const m=$('#mp'); m.classList.add('hidden'); const b=f.querySelector('button[type=submit]'); b.disabled=true;
     const sec=pp.value.trim()||null, rol=pr.value, usuario=pu.value.trim().toLowerCase(), nombre=pn.value.trim();
-    try{ await rpc('guardar_personal',{p_nombre:nombre, p_rol:rol, p_usuario:usuario, p_secreto:sec, p_id:$('#p_id').value||null});
+    const cargo=$('#pc').value.trim(), perms=rol==='dueno'?[]:[...f.querySelectorAll('[data-perm]')].filter(c=>c.checked).map(c=>c.dataset.perm);
+    try{ const pid=await rpc('guardar_personal',{p_nombre:nombre, p_rol:rol, p_usuario:usuario, p_secreto:sec, p_id:$('#p_id').value||null});
+      await rpc('guardar_cargo',{p_id:pid||$('#p_id').value, p_cargo:cargo, p_permisos:perms});
       if(sec) credPendiente={nombre, usuario, sec, rol};
       await cargarPanel();
     }catch(e){ m.textContent=e.message; m.classList.remove('hidden'); b.disabled=false; } };
