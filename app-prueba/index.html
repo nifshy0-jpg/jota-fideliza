@@ -569,7 +569,7 @@ function enlazarInstalar(){
   b.onclick=async()=>{
     const ev=window.__yvInstalar;
     if(!ev) return guiaInstalar();
-    try{ ev.prompt(); const r=await ev.userChoice; window.__yvInstalar=null; if(r && r.outcome==='accepted' && $('#inst')) $('#inst').innerHTML=INST_OK; }catch{ guiaInstalar(); }
+    try{ await ev.prompt(); const r=await ev.userChoice; window.__yvInstalar=null; if(r && r.outcome==='accepted' && $('#inst')) $('#inst').innerHTML=INST_OK; }catch{ window.__yvInstalar=null; guiaInstalar(); }
   };
 }
 addEventListener('yv-instalable',()=>{ if(window.__yvInstalada && $('#inst')) $('#inst').innerHTML=INST_OK; });
