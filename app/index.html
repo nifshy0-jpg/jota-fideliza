@@ -6,6 +6,29 @@
 <meta name="theme-color" content="#FFFFFF">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script>
+// App instalable: solo para el personal del negocio. Las tarjetas de clientes (?t=) y la inscripción (?n=) no cambian.
+(function(){try{var q=new URLSearchParams(location.search);if(q.has('t')||q.has('n'))return;
+var h=document.head,a=function(t,o){var e=document.createElement(t);for(var k in o)e.setAttribute(k,o[k]);h.appendChild(e)};
+a('link',{rel:'manifest',href:'manifest.webmanifest'});
+a('link',{rel:'apple-touch-icon',href:'iconos/apple-touch-icon.png'});
+a('meta',{name:'apple-mobile-web-app-title',content:'Ya Volverás'});
+a('meta',{name:'mobile-web-app-capable',content:'yes'});
+window.__yvStaff=true;
+var sa=false;try{sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){}
+if(sa)document.documentElement.classList.add('yv-sa');
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__yvInstalar=e;dispatchEvent(new Event('yv-instalable'))});
+addEventListener('appinstalled',function(){window.__yvInstalar=null;window.__yvInstalada=true;dispatchEvent(new Event('yv-instalable'))});
+if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
+}catch(e){}})();
+</script>
+<style>
+/* Pantalla de carga de la app instalada */
+#yvsplash{position:fixed;inset:0;z-index:200;background:#fff;display:flex;align-items:center;justify-content:center;transition:opacity .28s ease}
+#yvsplash img{width:112px;height:112px;border-radius:26px;box-shadow:0 10px 30px rgba(10,91,211,.22)}
+#yvsplash.fuera{opacity:0;pointer-events:none}
+.yv-sa .solo-web{display:none !important}
+</style>
 <title>YA! VOLVERÁS...</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A5BD3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Arial Black,Arial' font-weight='900' font-size='30' fill='white'%3EYA!%3C/text%3E%3C/svg%3E">
@@ -158,6 +181,13 @@ body.lobby .nav{background:#fff;border-top:1px solid var(--lb-border)}body.lobby
 </head>
 <body>
 <div class="app" id="app"><div class="screen"><div class="skeleton"></div><div class="skeleton"></div></div></div>
+<script>
+(function(){if(!document.documentElement.classList.contains('yv-sa'))return;
+var s=document.createElement('div');s.id='yvsplash';s.setAttribute('aria-hidden','true');s.innerHTML='<img src="iconos/icono-192.png" alt="" width="112" height="112">';document.body.appendChild(s);
+var t0=Date.now(),hecho=false,fin=function(){if(hecho)return;hecho=true;setTimeout(function(){s.classList.add('fuera');setTimeout(function(){s.remove()},320)},Math.max(0,500-(Date.now()-t0)))};
+var o=new MutationObserver(function(){o.disconnect();fin()});o.observe(document.getElementById('app'),{childList:true});setTimeout(function(){o.disconnect();fin()},8000);
+})();
+</script>
 
 <script type="module">
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
@@ -502,8 +532,10 @@ function vistaLogin(msg=''){
       ${finT?`<div class="msg ok">${esc(finT)}</div>`:''}
       <button class="btn" type="submit" style="margin-top:4px">Entrar</button>
     </form>
-    <p class="hint center" style="margin-top:auto">Empleados y Caja: tu usuario y tu PIN de 4 números.<br>Dueños: tu usuario y tu contraseña.<br><br><a href="/?web=1" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Conoce YA! VOLVERÁS: planes y precios</a></p>
+    ${bloqueInstalar()}
+    <p class="hint center" style="margin-top:auto">Empleados y Caja: tu usuario y tu PIN de 4 números.<br>Dueños: tu usuario y tu contraseña.<span class="solo-web"><br><br><a href="/?web=1" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Conoce YA! VOLVERÁS: planes y precios</a></span></p>
   </div>`;
+  enlazarInstalar();
   const f=$('#f'), m=$('#m');
   const showErr = t => { m.className='msg err'; m.textContent=t; };
   f.onsubmit = async ev => { ev.preventDefault(); m.classList.add('hidden'); const b=f.querySelector('.btn'); b.disabled=true;
@@ -520,6 +552,50 @@ function vistaLogin(msg=''){
       if(!usuario.includes('@')) store.set('yv_usuario', usuario.toLowerCase());
       const {data:{session:s}} = await sb.auth.getSession(); session=s; await cargarPanel();
     }catch(e){ showErr(e.message); b.disabled=false; } };
+}
+// ---------- App instalable (solo personal del negocio) ----------
+const enModoApp = () => { try{ return matchMedia('(display-mode: standalone)').matches || navigator.standalone===true; }catch{ return false; } };
+const esIPhone = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints>1);
+const ICO_INST = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></svg>';
+const ICO_COMP = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#0A5BD3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
+const INST_OK = '<div class="msg ok">Listo. Abre la app desde el ícono «Ya Volverás» de tu pantalla.</div>';
+function bloqueInstalar(){
+  if(!window.__yvStaff || enModoApp()) return '';
+  if(window.__yvInstalada) return `<div id="inst">${INST_OK}</div>`;
+  return `<div id="inst" style="display:flex;flex-direction:column;gap:8px"><button class="btn ghost" type="button" id="instB">${ICO_INST}Instalar la app</button><p class="hint center">Queda en tu celular con su ícono, como cualquier app. Sin tiendas y sin costo.</p></div>`;
+}
+function enlazarInstalar(){
+  const b=$('#instB'); if(!b) return;
+  b.onclick=async()=>{
+    const ev=window.__yvInstalar;
+    if(!ev) return guiaInstalar();
+    try{ ev.prompt(); const r=await ev.userChoice; window.__yvInstalar=null; if(r && r.outcome==='accepted' && $('#inst')) $('#inst').innerHTML=INST_OK; }catch{ guiaInstalar(); }
+  };
+}
+addEventListener('yv-instalable',()=>{ if(window.__yvInstalada && $('#inst')) $('#inst').innerHTML=INST_OK; });
+function guiaInstalar(){
+  const paso=(n,t)=>`<div style="display:flex;gap:12px;align-items:flex-start"><span style="flex:0 0 28px;height:28px;border-radius:999px;background:#0A5BD3;color:#fff;font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center">${n}</span><span style="font-size:15px;line-height:1.4;padding-top:3px">${t}</span></div>`;
+  const sitio=`${esc(location.host)}/app`;
+  let titulo, pasos, nota='';
+  if(esIPhone){ titulo='Instala la app en tu iPhone';
+    pasos=[`Toca <b>Compartir</b> ${ICO_COMP} en la barra de tu navegador. Si no lo ves, toca primero los tres puntos <b>···</b>.`, 'Baja y toca <b>«Agregar a inicio»</b>.', 'Toca <b>Agregar</b>. El ícono <b>Ya Volverás</b> queda en tu pantalla.'];
+    nota=`Si no aparece «Agregar a inicio», abre <b>${sitio}</b> en Safari y repite los pasos.`; }
+  else if(esAndroid){ titulo='Instala la app en tu Android';
+    pasos=['Toca el menú <b>⋮</b> de tu navegador, arriba a la derecha.', 'Toca <b>«Instalar app»</b> o <b>«Agregar a pantalla principal»</b>.', 'Confirma con <b>Instalar</b>. El ícono <b>Ya Volverás</b> queda en tu pantalla.'];
+    nota=`Si no aparece esa opción, abre <b>${sitio}</b> en Chrome y repite los pasos.`; }
+  else { titulo='Instala la app';
+    pasos=[`En tu celular, abre <b>${sitio}</b>.`, 'Toca <b>Instalar la app</b> y sigue los pasos que te muestra.', 'En esta computadora: en Chrome o Edge, usa el ícono de instalar que aparece en la barra de direcciones.']; }
+  const ov=document.createElement('div'); ov.id='instGuia'; ov.style.cssText='position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;padding:12px';
+  ov.innerHTML=`<div role="dialog" aria-modal="true" aria-label="${titulo}" style="background:#fff;color:#0A0A0A;border-radius:24px;width:100%;max-width:440px;max-height:94dvh;overflow:auto;padding:20px;display:flex;flex-direction:column;gap:16px;font-family:Nunito,system-ui,sans-serif">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><div style="display:flex;align-items:center;gap:12px"><img src="iconos/icono-192.png" alt="" width="48" height="48" style="border-radius:12px"><b style="font-size:19px;line-height:1.15">${titulo}</b></div><button id="igx" aria-label="Cerrar" style="flex-shrink:0;border:0;background:#F5F5F7;border-radius:999px;width:36px;height:36px;font-size:18px;cursor:pointer;color:#3A3A3C">✕</button></div>
+    <div style="display:flex;flex-direction:column;gap:12px">${pasos.map((t,i)=>paso(i+1,t)).join('')}</div>
+    ${nota?`<p style="margin:0;font-size:13px;color:#6E6E73">${nota}</p>`:''}
+    <p style="margin:0;font-size:13.5px;background:#EAF2FF;color:#063A8A;border-radius:14px;padding:10px 12px">Después abre la app desde el ícono y entra con tu usuario de siempre.</p>
+    <button id="igo" style="height:52px;border:0;border-radius:999px;background:#0A5BD3;color:#fff;font:inherit;font-size:17px;font-weight:800;cursor:pointer">Entendido</button>
+  </div>`;
+  const cerrar=()=>ov.remove();
+  ov.onclick=e=>{ if(e.target===ov) cerrar(); };
+  document.body.appendChild(ov); ov.querySelector('#igx').onclick=cerrar; ov.querySelector('#igo').onclick=cerrar;
 }
 function traduceAuth(m){ if(/Invalid login/i.test(m)) return 'Usuario o contraseña incorrectos.'; if(/Email not confirmed/i.test(m)) return 'Confirma tu correo desde el enlace que te enviamos.'; if(/already registered/i.test(m)) return 'Ese correo ya tiene cuenta. Pulsa Entrar.'; if(/rate limit/i.test(m)) return 'Demasiados intentos. Espera un momento.'; return m; }
 
@@ -1229,12 +1305,14 @@ function vPanel(){
         <div class="field"><label>Logo</label><div class="logobox"><div class="pv" id="c_pv">${n.logo_url?`<img src="${esc(n.logo_url)}" alt="">`:ini(n.nombre)}</div><div class="grow"><div class="t" style="font-weight:700;font-size:14px" id="c_lt">${n.logo_url?'Logo actual':'Sin logo'}</div><div class="hint" style="color:var(--crema)">Sale en la tarjeta del cliente y en el Wallet.</div></div><label class="btn sm ghost" for="c_logo" style="height:38px;width:auto;padding:0 14px;margin:0;color:var(--amarillo);cursor:pointer">${n.logo_url?'Cambiar':'Subir'}</label></div><input id="c_logo" type="file" accept="image/png,image/jpeg,image/webp" hidden></div>
         <div id="mc" class="msg hidden"></div><button class="btn sm" type="submit">Guardar cambios</button></form></div>
     ${panel.es_superadmin?'<button class="btn ghost" id="maestro">Panel maestro YA! VOLVERÁS...</button>':`<form id="fcl" class="card" style="gap:10px"><h3>Cambiar contraseña</h3><div class="row"><input id="cl_pw" type="password" autocomplete="new-password" minlength="6" required placeholder="Nueva contraseña" class="grow"><button class="btn sm" type="submit">Guardar</button></div><div id="cl_m" class="msg hidden"></div></form>`}
+    ${bloqueInstalar()}
     <button class="btn danger" id="out">Cerrar sesión</button>
     <p class="hint center" style="opacity:.8">Sistema de fidelización por ${PIE}</p>
   </div>`;
   if($('#fcl')) $('#fcl').onsubmit=async ev=>{ ev.preventDefault(); const m=$('#cl_m'); const {error}=await sb.auth.updateUser({password:$('#cl_pw').value}); m.className='msg '+(error?'err':'ok'); m.textContent=error?traduceAuth(error.message):'Contraseña cambiada. Úsala la próxima vez que entres.'; if(!error) $('#cl_pw').value=''; };
   if($('#maestro')) $('#maestro').onclick=async()=>{ try{ await rpc('admin_salir_negocio'); }catch{} vistaForzada='maestro'; await cargarPanel(); };
   $('#qrmat').onclick=()=>materialQR(n.slug);
+  enlazarInstalar();
   $('#c_logo').onchange=()=>{ const f=$('#c_logo').files[0]; if(!f) return; const u=URL.createObjectURL(f); $('#c_pv').innerHTML=`<img src="${u}" alt="">`; $('#c_lt').textContent='Logo nuevo (toca Guardar cambios)'; };
   enlazarPersonal();
   let t; $('#cq').oninput=()=>{clearTimeout(t);t=setTimeout(async()=>{ const l=await rpc('buscar_clientes',{p_q:$('#cq').value}); $('#cl').innerHTML=l.map(c=>{const link=`${BASE_URL}?t=${c.token}`; return `<div class="item"><div class="avatar">${ini(c.nombre)}</div><div class="grow"><div class="t">${esc(c.nombre)}</div><div class="s">${c.celular}</div></div><a class="btn sm ghost" style="text-decoration:none;height:36px;padding:0 10px" href="https://wa.me/51${c.celular}?text=${encodeURIComponent(msgTarjeta(c.nombre, n.nombre, link))}" target="_blank" rel="noopener"><span style="width:18px;height:18px">${icon.wa}</span></a></div>`}).join('')||'<p class="hint">Sin resultados.</p>'; },300)};
