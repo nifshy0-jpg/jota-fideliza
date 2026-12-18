@@ -338,11 +338,12 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--amarillo);outline-o
 .stamp.fin.sig{border-color:var(--amarillo)}
 .stamp.fin svg{width:46%;height:46%;stroke-width:1.7}
 .stamp.on{background:none;border:0;box-shadow:none;color:var(--tinta)}
-.stamp.on svg.sl{position:absolute;z-index:0;left:-9%;top:-9%;width:118%;height:118%;overflow:visible;filter:drop-shadow(0 3px 4px rgba(0,0,0,.5))}
-.sl-a{fill:none;stroke:currentColor;opacity:.55;stroke-width:1.5;stroke-dasharray:.2 4.26;stroke-linecap:round}
+.stamp.on svg.sl{position:absolute;z-index:0;left:-4%;top:-4%;width:108%;height:108%;overflow:visible;filter:drop-shadow(0 3px 4px rgba(0,0,0,.5))}
+.sl-a{fill:none;stroke:currentColor;opacity:.55;stroke-width:1.5;stroke-dasharray:.2 4.33;stroke-linecap:round}
+.sl-o{fill:none;stroke:rgba(255,255,255,.4);stroke-width:1.2}
 .sl-k{fill:none;stroke:currentColor;stroke-width:6.4;stroke-linecap:round;stroke-linejoin:round}
-.stamp.on::before{inset:5%;background:radial-gradient(circle at var(--lx,32%) var(--ly,24%),rgba(255,255,255,.42) 0,rgba(255,255,255,.1) 26%,rgba(255,255,255,0) 54%)}
-.stamp.on::after{inset:5%;opacity:.55}
+.stamp.on::before{inset:0;background:radial-gradient(circle at var(--lx,32%) var(--ly,24%),rgba(255,255,255,.42) 0,rgba(255,255,255,.1) 26%,rgba(255,255,255,0) 54%)}
+.stamp.on::after{inset:0;opacity:.55}
 .stamp:nth-child(4n+1) .sl{rotate:-7deg}.stamp:nth-child(4n+2) .sl{rotate:5deg}.stamp:nth-child(4n+3) .sl{rotate:-3deg}.stamp:nth-child(4n) .sl{rotate:8deg}
 .stamp.ult,#misSellos .stamp.ult{animation:none}
 #misSellos .stamp.ult .sl,#misSellos .stamp.new .sl{animation:late 2.4s 1s ease-in-out infinite alternate}
@@ -364,6 +365,36 @@ html.lite #misSellos .stamp .sl{animation:none}
 @keyframes toc{35%{scale:.86}70%{scale:1.07}}
 .hero-l{font-size:11px}
 @media (max-width:359px){.qrfila{flex-direction:column!important;align-items:stretch!important}.qrfila .qr{align-self:center}}
+/* Premio listo (tarjeta del cliente): borde con una luz que gira, regalo que salta, ondas y papelitos */
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+.premio-x{position:relative;flex-direction:row;align-items:center;gap:16px;padding:18px;overflow:hidden;isolation:isolate;cursor:pointer;border-color:rgba(255,255,255,.14);background:var(--vid);-webkit-tap-highlight-color:transparent}
+.premio-x{border-color:color-mix(in srgb,var(--amarillo) 30%,transparent);background:linear-gradient(150deg,color-mix(in srgb,var(--acc) 36%,transparent),color-mix(in srgb,var(--acc) 8%,transparent) 70%),var(--vid)}
+.premio-x::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:2px;background:conic-gradient(from var(--ang),transparent 0 58%,var(--amarillo) 76%,#fff 84%,var(--amarillo) 92%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;z-index:2;animation:px-gira 3.4s linear infinite}
+@keyframes px-gira{to{--ang:360deg}}
+.premio-x::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(110deg,transparent 36%,rgba(255,255,255,.17) 50%,transparent 64%);transform:translateX(-120%);animation:px-brillo 4.4s 1.3s ease-in-out infinite}
+@keyframes px-brillo{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.px-m{position:relative;width:66px;height:66px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.px-g{position:relative;z-index:1;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--tinta);background:var(--acc);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 0 0 1px rgba(255,255,255,.25),0 8px 18px -8px #000;animation:px-pop 720ms 260ms cubic-bezier(.2,1.5,.4,1) both,px-bota 2.8s 1.4s ease-in-out infinite}
+.px-g{background:linear-gradient(135deg,var(--sl1),var(--acc) 50%,var(--sl2))}
+.px-g svg{width:28px;height:28px;stroke-width:1.8}
+.px-g.salta{animation:px-salta 700ms cubic-bezier(.2,1.5,.4,1),px-bota 2.8s 1.2s ease-in-out infinite}
+@keyframes px-pop{from{transform:scale(.3) rotate(-30deg);opacity:0}}
+@keyframes px-salta{30%{transform:scale(1.25) rotate(-12deg)}60%{transform:scale(.94) rotate(6deg)}}
+@keyframes px-bota{0%,48%,100%{transform:none}10%{transform:translateY(-5px) rotate(-9deg)}22%{transform:translateY(0) rotate(7deg)}34%{transform:translateY(-2px) rotate(-3deg)}}
+.px-r{position:absolute;inset:5px;border-radius:50%;border:1.5px solid var(--amarillo);opacity:0;animation:px-onda 2.8s 1s ease-out infinite}
+.px-r.r2{animation-delay:1.9s}
+@keyframes px-onda{0%{transform:scale(.9);opacity:.75}70%,100%{transform:scale(1.75);opacity:0}}
+.px-t{position:relative;z-index:1;display:flex;flex-direction:column;gap:4px;min-width:0}
+.px-e{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--amarillo)}
+.px-d{font-size:20px;font-weight:500;line-height:1.15;color:#fff}
+.px-v{font-size:12.5px;color:var(--crema)}
+.stamps.ola .stamp.on{animation:px-ola 520ms var(--ease-out) both;animation-delay:calc(var(--i)*70ms)}
+#misSellos.ola .stamp.on{animation:px-ola 520ms var(--ease-out) both;animation-delay:calc(var(--i)*70ms)}
+@keyframes px-ola{40%{transform:translateY(-9px) scale(1.1)}}
+.confeti{position:fixed;inset:0;z-index:95;pointer-events:none;overflow:hidden}
+.confeti i{position:absolute;top:-18px;opacity:0;animation:confeti 2.2s cubic-bezier(.25,.5,.45,1) forwards}
+@keyframes confeti{0%{transform:translate3d(0,0,0) rotate(0);opacity:1}85%{opacity:1}100%{transform:translate3d(var(--dx),106vh,0) rotate(var(--r));opacity:0}}
+html.lite .premio-x::before,html.lite .premio-x::after,html.lite .px-r{animation:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (hover:hover) and (pointer:fine){.btn:hover{background:var(--amarillo2)}.btn.ghost:hover,.btn.danger:hover{background:var(--vino2)}}
 </style>
@@ -661,15 +692,32 @@ const slugInsc = new URLSearchParams(location.search).get('n');
 if (token) { vistaTarjeta(token); } else if (slugInsc) { vistaInscripcion(slugInsc); } else { iniciarStaff(); }
 
 function qrSVG(text){ const q = qrcode(0,'M'); q.addData(text); q.make(); return q.createSvgTag({cellSize:4, margin:0, scalable:true}); }
-// Sello tipo medalla: borde ondulado, aro de puntitos y el check; toma el color del negocio
-const SELLO_BORDE = (()=>{ const n=14, r=43.2, R=50.6, p=(q,a)=>`${(50+q*Math.cos(a)).toFixed(2)},${(50+q*Math.sin(a)).toFixed(2)}`; let d='';
-  for(let i=0;i<n;i++){ const a0=i*2*Math.PI/n, a1=(i+.5)*2*Math.PI/n, a2=(i+1)*2*Math.PI/n; d+=(i?'':`M${p(r,a0)}`)+` Q${p(R,a1)} ${p(r,a2)}`; } return d+'Z'; })();
-const SELLO = `<svg class="sl" viewBox="0 0 100 100" aria-hidden="true"><path d="${SELLO_BORDE}" fill="url(#slG)"/><path d="${SELLO_BORDE}" fill="url(#slL)"/><circle class="sl-a" cx="50" cy="50" r="35.5"/><path class="sl-k" d="M35.5 51.5l10 10L65.5 40.5"/></svg>`;
+// Sello tipo medalla: círculo perfecto con borde fino, aro de puntitos y el check; toma el color del negocio
+const SELLO = `<svg class="sl" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="url(#slG)"/><circle cx="50" cy="50" r="47" fill="url(#slL)"/><circle class="sl-o" cx="50" cy="50" r="46.2"/><circle class="sl-a" cx="50" cy="50" r="37.5"/><path class="sl-k" d="M35.5 51.5l10 10L65.5 40.5"/></svg>`;
 document.body.insertAdjacentHTML('beforeend','<svg width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none"><defs><linearGradient id="slG" x1=".12" y1="0" x2=".88" y2="1"><stop offset="0" style="stop-color:var(--sl1)"/><stop offset=".5" style="stop-color:var(--acc)"/><stop offset="1" style="stop-color:var(--sl2)"/></linearGradient><radialGradient id="slL" cx=".32" cy=".2" r=".72"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".42" stop-color="#fff" stop-opacity=".07"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs></svg>');
 function stampsHTML(sellos, meta, nuevo){ let h=''; for(let i=1;i<=meta;i++){ const on=i<=sellos; h+=`<div class="stamp ${on?'on':''} ${on&&nuevo===i?'new':''} ${on&&i===sellos&&nuevo!==i?'ult':''} ${!on&&i===sellos+1?'sig':''} ${!on&&i===meta?'fin':''}" style="--i:${i}">${on?SELLO:(i===meta?icon.gift:i)}</div>`; } return h; }
 // Tocar un sello en la tarjeta del cliente: suena y responde (así el cliente oye el sonido aunque el sello haya caído antes de su primer toque)
 document.addEventListener('click', e=>{ const st=e.target.closest && e.target.closest('#misSellos .stamp'); if(!st) return; const on=st.classList.contains('on'); son(on?'sello':'toque');
   if(on && !sinMovimiento()){ st.classList.remove('toc'); void st.offsetWidth; st.classList.add('toc'); chispas(st,8,.8); } });
+// ---- Premio listo en la tarjeta del cliente: papelitos, chispas, ola en los sellos, vibración y sonido. Una vez por premio al abrir; se repite al tocar la tarjeta del premio ----
+let premioCelebrado=null;
+function confeti(n=60){
+  if(sinMovimiento()) return; if(document.documentElement.classList.contains('lite')) n=20;
+  const cs=getComputedStyle(document.documentElement), v=k=>cs.getPropertyValue(k).trim(), cols=[v('--amarillo')||'#F9B40F', v('--sl1')||'#E7C866', '#ffffff', v('--acc')||'#C99A1A'];
+  const caja=document.createElement('div'); caja.className='confeti'; caja.setAttribute('aria-hidden','true');
+  for(let i=0;i<n;i++){ const c=document.createElement('i'), t=6+Math.random()*7;
+    c.style.cssText=`left:${(Math.random()*100).toFixed(1)}%;width:${t.toFixed(1)}px;height:${(t*(Math.random()<.5?.45:1)).toFixed(1)}px;background:${cols[i%cols.length]};border-radius:${Math.random()<.3?'50%':'2px'};--dx:${(Math.random()*24-12).toFixed(1)}vw;--r:${Math.round(360+Math.random()*720)}deg;animation-duration:${(1.8+Math.random()*1.3).toFixed(2)}s;animation-delay:${Math.round(Math.random()*700)}ms`;
+    caja.appendChild(c); }
+  document.body.appendChild(caja); setTimeout(()=>caja.remove(), 4200);
+}
+function celebrarPremio(){
+  const c=$('#premioListo'); if(!c) return; son('premio'); if(SON.gesto) try{ navigator.vibrate && navigator.vibrate([40,60,40,60,90]); }catch{}
+  if(sinMovimiento()) return;
+  confeti(); chispas(c.querySelector('.px-g')||c, 18, 1.7);
+  const m=c.querySelector('.px-g'); if(m){ m.classList.remove('salta'); void m.offsetWidth; m.classList.add('salta'); }
+  const st=$('#misSellos'); if(st){ st.classList.remove('ola'); void st.offsetWidth; st.classList.add('ola'); }
+}
+document.addEventListener('click', e=>{ if(e.target.closest && e.target.closest('#premioListo')) celebrarPremio(); });
 // ---- Sellos dorados: chispas, sellazo y brillo que sigue la inclinación del celular ----
 const sinMovimiento = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
 function chispas(el, cuantas=12, alcance=1){
@@ -738,7 +786,8 @@ function pintarTarjeta(e, tok){
   renderTarjeta(e, tok, desde);
   guardarVisto(tok, e);
   if(desde<e.sellos) animarSellos(desde, e.sellos, e.meta);
-  if(premioNuevo) setTimeout(()=>{ const c=$('#premioListo'); chispas(c, 22, 1.5); son('premio'); try{ navigator.vibrate && navigator.vibrate([40,60,40]); }catch{} }, 450);
+  const idP = p ? String(p.id||p.vence_en) : null;
+  if(p && (premioNuevo || premioCelebrado!==idP)){ premioCelebrado=idP; setTimeout(celebrarPremio, desde<e.sellos ? 800+(e.sellos-desde)*800 : 600); }
 }
 function renderTarjeta(e, tok, mostrados){
   const n=e.negocio, link=`${BASE_URL}?t=${tok}`; aplicarTema(n);
@@ -754,7 +803,7 @@ function renderTarjeta(e, tok, mostrados){
       <p class="sub">${mensajeSellos(e.sellos,e.meta,!!premio,pal(e.negocio),e.negocio.visita_gratis)}</p>
       ${e.sellos>0?tipBrillo():''}
     </div>
-    ${premio?`<div class="card yellow premio-in" id="premioListo"><span class="display" style="font-size:19px">Tienes un premio listo</span><span style="font-weight:600">${esc(premio.descripcion)}</span><span style="font-size:12.5px;font-weight:700">Reclámalo en caja hasta el ${fecha(premio.vence_en)}</span></div>`
+    ${premio?`<div class="card premio-in premio-x" id="premioListo" role="button" tabindex="0"><div class="px-m"><span class="px-r"></span><span class="px-r r2"></span><div class="px-g">${icon.gift}</div></div><div class="px-t"><span class="px-e">Tienes un premio listo</span><span class="display px-d">${esc(premio.descripcion)}</span><span class="px-v">Reclámalo en caja hasta el ${fecha(premio.vence_en)}</span></div></div>`
             :`<div class="card outline" style="gap:3px"><span class="eyebrow" style="text-transform:none;letter-spacing:.02em">Tu premio al completar ${e.meta}</span><span class="display" style="font-size:17px;font-weight:700">${esc(n.premio)}</span></div>`}
     ${n.resena_url && e.ultimo_canje && (Date.now()-new Date(e.ultimo_canje).getTime())<14*864e5 ? `<div class="card outline" style="gap:8px"><h3>¿Disfrutaste tu premio?</h3><p class="sub">Cuéntalo en Google. Tu opinión ayuda mucho a ${esc(n.nombre)}.</p><a class="btn sm" style="text-decoration:none;height:44px" href="${esc(n.resena_url)}" target="_blank" rel="noopener">Dejar mi reseña en Google</a></div>`:''}
     ${bloqueRanking(e)}
