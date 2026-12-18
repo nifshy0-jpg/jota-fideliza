@@ -1487,7 +1487,7 @@ function pintarStats(d){
   const diaTop=d.por_dia.find(x=>x.compras===maxDia&&maxDia>0), horaTop=d.por_hora.find(x=>x.compras===maxHora&&maxHora>0);
   const st=$('#st'), stw=st.clientWidth||340; CW=Math.max(280,Math.round((innerWidth>=980?(stw-16)/2:stw)-38));
   st.removeAttribute('style'); st.className='dash entra';
-  const yo=panel.yo?primerNombre(panel.yo.nombre):'', sp=c=>d.serie.map(s=>+s[c]||0), cs=vacio?null:conclusiones(d), pl=(x,u,v)=>`${x} ${x==1?u:v}`;
+  const yo=primerNombre((panel.yo&&panel.yo.nombre)||((panel.personal||[]).find(x=>x.rol==='dueno')||{}).nombre), sp=c=>d.serie.map(s=>+s[c]||0), cs=vacio?null:conclusiones(d), pl=(x,u,v)=>`${x} ${x==1?u:v}`;
   st.innerHTML=`
     <div class="card hero c8">
       <div class="hero-s">Resumen de los últimos ${dias} días</div>
