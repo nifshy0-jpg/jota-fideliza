@@ -533,9 +533,9 @@ function navHTML(items, m){   // m: {logo (html), nombre, sub, yo:{nombre,cargo}
   return `<nav class="nav"><div class="nb-top"><div class="nb-marca"><span class="nb-logo">${m.logo}</span><div class="nb-n"><b>${esc(m.nombre)}</b><small>${esc(m.sub||'')}</small></div></div><button type="button" class="nb-col" id="nbCol" aria-label="Encoger o abrir el menú">${ic.col}</button></div>
     <div class="nb-sec">Menú</div>
     <div class="in">${items.map(([id,i,l])=>`<button data-t="${id}" data-l="${l}">${i}<span>${l}</span></button>`).join('')}</div>
-    <div class="nb-pie">${botonSon()}${yo?`<div class="nb-yo"><div class="avatar">${ini(yo.nombre)}</div><div class="nb-n"><b>${esc(yo.nombre)}</b><small>${esc(yo.cargo||'')}</small></div></div>`:''}</div></nav>`;
+    <div class="nb-pie">${botonSon()}${m.salir?`<button type="button" class="sonb" id="nbSalir">${icon.logout}<span>Cerrar sesión</span></button>`:''}${yo?`<div class="nb-yo"><div class="avatar">${ini(yo.nombre)}</div><div class="nb-n"><b>${esc(yo.nombre)}</b><small>${esc(yo.cargo||'')}</small></div></div>`:''}</div></nav>`;
 }
-function enlazarNav(){ const b=$('#nbCol'); if(b) b.onclick=()=>{ const m=document.body.classList.toggle('mini'); store.set('yv_mini',m?'1':'0'); }; enlazarSon(); }
+function enlazarNav(){ const b=$('#nbCol'); if(b) b.onclick=()=>{ const m=document.body.classList.toggle('mini'); store.set('yv_mini',m?'1':'0'); }; enlazarSon(); const x=$('#nbSalir'); if(x) dobleToque(x, salir); }
 function saludo(){ const h=(+new Date().toLocaleString('en-US',{timeZone:'America/Lima',hour:'numeric',hour12:false}))%24; return h<12?'Buenos días':h<19?'Buenas tardes':'Buenas noches'; }
 const hoyLargo = () => { const t=new Date().toLocaleDateString('es-PE',{weekday:'long',day:'numeric',month:'long',timeZone:'America/Lima'}).replace(',',''); return t[0].toUpperCase()+t.slice(1); };
 // Medidor de rayitas (como un dial): las rayas del porcentaje se encienden una tras otra al abrir la pantalla
@@ -1072,7 +1072,7 @@ function render(){
     ${rol!=='dueno' && panel.turno?`<div class="turno-b"><span><span class="dot"></span>${saludo()}${nomYo?`, <b>${esc(nomYo)}</b>`:''} · en turno desde ${horaCorta(panel.turno.inicio)}</span><button class="lockb" id="finTurno">${icon.logout}Terminar turno</button></div>`:''}
     <div id="vista" data-w="${({resultados:'f',historial:'m',ajustes:'m'})[tab]||'a'}"></div>
   </div>
-  ${navHTML(tabs.map(t=>[t,T[t][0],T[t][1]]), {logo:n.logo_url?`<img src="${esc(n.logo_url)}" alt="">`:ini(n.nombre), nombre:n.nombre, sub:RUBRO_UNO[rubroDe(n)]||'', yo:panel.yo?{nombre:panel.yo.nombre, cargo:cargoDe(panel.yo)}:null})}`;
+  ${navHTML(tabs.map(t=>[t,T[t][0],T[t][1]]), {logo:n.logo_url?`<img src="${esc(n.logo_url)}" alt="">`:ini(n.nombre), nombre:n.nombre, sub:RUBRO_UNO[rubroDe(n)]||'', yo:panel.yo?{nombre:panel.yo.nombre, cargo:cargoDe(panel.yo)}:null, salir:rol==='dueno'})}`;
   document.querySelectorAll('.nav .in button').forEach(b=>{ b.classList.toggle('on', b.dataset.t===tab); b.onclick=()=>{ tab=b.dataset.t; render(); }; });
   enlazarNav();
   if($('#volverM')) $('#volverM').onclick=async()=>{ try{ await rpc('admin_salir_negocio'); }catch{} vistaForzada='maestro'; await cargarPanel(); };
@@ -1139,13 +1139,15 @@ function pinVigente(id){ return pinCache.id===id && pinCache.pin && (Date.now()-
 function selectorPersonal(){
   if(panel.yo) return '';
   const ult = store.get('jf_personal');
+  if(panel.es_superadmin){ const act=panel.personal.filter(p=>p.activo), def=(act.find(p=>p.id===ult)||act.find(p=>p.rol==='dueno')||act[0]||{}).id;
+    return `<div class="field"><label for="quien">¿A nombre de quién se registra?</label><select id="quien">${act.map(p=>`<option value="${p.id}" ${p.id===def?'selected':''}>${esc(p.nombre)} · ${ROL[p.rol]||p.rol}</option>`).join('')}</select><span class="hint">Entraste como administrador: no necesitas PIN.</span></div>`; }
   return `<div class="row">
     <div class="field grow"><label>¿Quién registra?</label><select id="quien">${panel.personal.filter(p=>p.activo).map(p=>`<option value="${p.id}" ${p.id===ult?'selected':''}>${esc(p.nombre)} · ${ROL[p.rol]||p.rol}</option>`).join('')}</select></div>
     <div class="field" style="width:120px"><label for="pin">PIN</label><input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="••••" value="${esc(pinVigente(ult))}"></div>
   </div>`;
 }
 function enlazarPin(){ const q=$('#quien'), p=$('#pin'); if(!q||!p) return; q.onchange=()=>{ p.value=pinVigente(q.value); if(!p.value) p.focus(); }; }
-function leerPersonal(){ if(panel.yo) return {p_personal_id:panel.yo.id, p_pin:null}; const q=$('#quien'); if(!q||!q.value) throw new Error('Agrega personal en el Panel antes de registrar.'); store.set('jf_personal', q.value); const pin=$('#pin').value; if(pin.length<4) throw new Error('Escribe tu PIN.'); return {p_personal_id:q.value, p_pin:pin}; }
+function leerPersonal(){ if(panel.yo) return {p_personal_id:panel.yo.id, p_pin:null}; const q=$('#quien'); if(!q||!q.value) throw new Error('Agrega personal en el Panel antes de registrar.'); store.set('jf_personal', q.value); if(panel.es_superadmin) return {p_personal_id:q.value, p_pin:null}; const pin=$('#pin').value; if(pin.length<4) throw new Error('Escribe tu PIN.'); return {p_personal_id:q.value, p_pin:pin}; }
 function recordarPin(per){ pinCache={id:per.p_personal_id, pin:per.p_pin, t:Date.now()}; }
 function olvidarPin(){ pinCache={id:null,pin:'',t:0}; }
 
