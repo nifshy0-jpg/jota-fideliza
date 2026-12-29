@@ -1,7 +1,8 @@
-/* PRUEBA (29 dic 2026): Valeria sin ElevenLabs. El oído y la voz son los del navegador (Web Speech) y el cerebro es el chat con IA de la portada (función asistente).
+/* PRUEBA (29 dic 2026): Valeria sin ElevenLabs. El oído es el del navegador (Web Speech), el cerebro es el chat con IA de la portada (función asistente)
+   y la voz es el texto a voz de xAI (función voz), con la voz del navegador de respaldo.
    Valeria en pantalla completa: núcleo de luz, esfera de puntos y anillo de sonido que reaccionan a la voz.
    Lo usan la portada (se abre encima) y /valeria/ (página completa). */
-const BOT = 'https://ildmschqezgtkoeokcja.supabase.co/functions/v1/asistente', WA = 'https://wa.me/51977651675?text=';
+const BOT = 'https://ildmschqezgtkoeokcja.supabase.co/functions/v1/asistente', VOZ = 'https://ildmschqezgtkoeokcja.supabase.co/functions/v1/voz', WA = 'https://wa.me/51977651675?text=';
 const CSS = `
 .vx{position:fixed;z-index:90;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:min(360px,calc(100vw - 32px));border-radius:30px;box-shadow:0 0 0 1.5px rgba(140,190,255,.5),0 40px 80px -30px rgba(3,10,60,.95);transform:translateY(24px) scale(.96);transform-origin:0 100%;display:grid;place-items:center;overflow:hidden;color:#fff;font-family:'Onest',system-ui,sans-serif;background:radial-gradient(70% 55% at 50% 40%,#101C6E 0%,#080E3C 44%,#03061A 100%);opacity:0;visibility:hidden;transition:opacity .35s ease,transform .45s cubic-bezier(.16,1,.3,1),visibility 0s .45s}
 .vx.on{opacity:1;visibility:visible;transform:none;transition:opacity .35s ease,transform .45s cubic-bezier(.16,1,.3,1)}
@@ -64,7 +65,7 @@ const CSS = `
 .vx.vx-full .vx-nota{position:static;padding:0 16px max(12px,env(safe-area-inset-bottom))}
 `;
 const PALETA = { reposo: [[46,123,255],[92,225,240],[168,85,247]], conecta: [[46,123,255],[120,160,255],[92,225,240]], escucha: [[92,225,240],[46,123,255],[60,200,255]], habla: [[168,85,247],[214,140,255],[46,123,255]] };
-let raiz = null, el = {}, activa = false, rec = null, hist = [], voces = [], voz = null, oyendo = false, vacios = 0, sinMic = false, tope = 0, turno = 0, cola = [], modo = 'reposo', nivel = 0, meta = 0, vivo = false, x = null, freq = null, opciones = {};
+let raiz = null, el = {}, activa = false, rec = null, hist = [], voces = [], voz = null, oyendo = false, vacios = 0, sinMic = false, tope = 0, turno = 0, cola = [], vozIA = 'ara', ctx = null, anal = null, fbuf = null, fuente = null, modo = 'reposo', nivel = 0, meta = 0, vivo = false, x = null, freq = null, opciones = {};
 const lento = matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* puntos repartidos en una esfera */
 const PTS = []; for (let i = 0; i < 300; i++) { const y = 1 - (i / 299) * 2, r = Math.sqrt(1 - y * y), a = i * 2.39996; PTS.push([Math.cos(a) * r, y, Math.sin(a) * r, Math.random()]); }
@@ -81,7 +82,7 @@ function montar() {
     + '<div class="vx-pase" hidden><p>Listo. Sigue con Jason, ya va todo escrito.</p><a class="vx-btn vx-wa" target="_blank" rel="noopener">Seguir por WhatsApp</a></div>'
     + '<form class="vx-form"><input class="vx-txt" type="text" maxlength="230" autocomplete="off" placeholder="O escribe tu pregunta" aria-label="Escribe tu pregunta"><button class="vx-env" aria-label="Enviar">→</button></form>'
     + '<div class="vx-vozf"><label>Voz de prueba<select class="vx-sel" aria-label="Voz de prueba"></select></label><button type="button" class="vx-pru">Oír esta voz</button></div></div>'
-    + '<small class="vx-nota">Prueba sin ElevenLabs: usa la voz de tu navegador. Hasta 3 minutos. No grabamos tu voz.</small>';
+    + '<small class="vx-nota">Prueba sin ElevenLabs. Hasta 3 minutos. No grabamos tu voz.</small>';
   document.body.appendChild(raiz);
   const q = (s) => raiz.querySelector(s);
   el = { cv: q('canvas'), est: q('.vx-est'), go: q('.vx-go'), fin: q('.vx-fin'), pase: q('.vx-pase'), wa: q('.vx-wa'), x: q('.vx-x'), sub: q('.vx-sub'), form: q('.vx-form'), txt: q('.vx-txt'), sel: q('.vx-sel'), pru: q('.vx-pru') };
@@ -90,11 +91,11 @@ function montar() {
   el.fin.addEventListener('click', colgar);
   el.x.addEventListener('click', cerrar);
   el.wa.addEventListener('click', colgar);
-  el.cv.addEventListener('click', () => { if (activa && modo === 'habla') { turno++; speechSynthesis.cancel(); escuchar(); } });
-  el.form.addEventListener('submit', (e) => { e.preventDefault(); const t = el.txt.value.trim(); if (!t) return; el.txt.value = ''; if (!activa) empezar(true); parar(); sub('u', t); preguntar(t); });
-  el.sel.addEventListener('change', () => { voz = voces[+el.sel.value] || null; try { localStorage.setItem('vxVoz', voz ? voz.name : ''); } catch (e) {} });
-  el.pru.addEventListener('click', () => { if (activa) return; decir('Hola, soy Valeria. Así sueno con esta voz.', () => pon('reposo', 'Asistente con inteligencia artificial')); });
-  if ('speechSynthesis' in window) { cargarVoces(); speechSynthesis.addEventListener('voiceschanged', cargarVoces); } else el.sel.parentNode.parentNode.hidden = true;
+  el.cv.addEventListener('click', () => { if (activa && modo === 'habla') { parar(); escuchar(); } });
+  el.form.addEventListener('submit', (e) => { e.preventDefault(); const t = el.txt.value.trim(); if (!t) return; el.txt.value = ''; audioListo(); if (!activa) empezar(true); parar(); sub('u', t); preguntar(t); });
+  el.sel.addEventListener('change', () => { const v = el.sel.value; if (v.indexOf('ia:') === 0) { vozIA = v.slice(3); } else { vozIA = ''; voz = voces[+v.slice(4)] || null; } try { localStorage.setItem('vxVoz2', vozIA ? 'ia:' + vozIA : 'nav:' + (voz ? voz.name : '')); } catch (e) {} });
+  el.pru.addEventListener('click', () => { if (activa) return; audioListo(); decir(SALUDO, () => pon('reposo', 'Asistente con inteligencia artificial')); });
+  cargarVoces(); if ('speechSynthesis' in window) speechSynthesis.addEventListener('voiceschanged', cargarVoces);
   addEventListener('resize', medir);
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && vivo && !opciones.fija) cerrar(); });
   raiz.setAttribute('aria-modal', 'false');
@@ -107,7 +108,8 @@ function leer(v) { if (v && typeof v.then === 'function') v.then((n) => { meta =
 function cuadro(now) {
   if (!vivo) return;
   const S = el.cv.width, C = S / 2, t = now / 1000, cols = PALETA[modo] || PALETA.reposo, c0 = cols[0], c1 = cols[1];
-  meta = modo === 'habla' ? .3 + .34 * Math.abs(Math.sin(t * 9.3) * Math.cos(t * 3.1)) : modo === 'escucha' ? (oyendo ? .42 + .25 * Math.abs(Math.sin(t * 11)) : .12 + .05 * Math.sin(t * 2)) : modo === 'conecta' ? .25 + .2 * Math.sin(t * 5) : .1 + .06 * Math.sin(t * 1.4); freq = null;
+  if (fuente && anal) { anal.getByteFrequencyData(fbuf); let sm = 0; for (let i = 0; i < fbuf.length; i++) sm += fbuf[i]; meta = Math.min(1, sm / fbuf.length / 70); freq = fbuf; }
+  else {meta = modo === 'habla' ? .3 + .34 * Math.abs(Math.sin(t * 9.3) * Math.cos(t * 3.1)) : modo === 'escucha' ? (oyendo ? .42 + .25 * Math.abs(Math.sin(t * 11)) : .12 + .05 * Math.sin(t * 2)) : modo === 'conecta' ? .25 + .2 * Math.sin(t * 5) : .1 + .06 * Math.sin(t * 1.4); freq = null; }
   nivel += (Math.min(1, meta * 1.5) - nivel) * .22;
   x.globalCompositeOperation = 'source-over'; x.clearRect(0, 0, S, S);
   /* anillos finos que giran */
@@ -166,11 +168,15 @@ function cargarVoces() {
     if (/google/.test(n)) p += 8;
     if (/\balex\b|jorge|pablo|ra[uú]l|diego|juan|carlos|\bmale\b|hombre|gonzalo|tom[aá]s|[aá]lvaro|enrique|dar[ií]o|el[ií]as|lorenzo|mateo|emilio|federico|gerardo/.test(n)) p -= 25;
     return p; };
-  voces = (speechSynthesis.getVoices() || []).filter((v) => /^es([-_]|$)/i.test(v.lang)).sort((a, b) => pts(b) - pts(a));
-  let guardada = ''; try { guardada = localStorage.getItem('vxVoz') || ''; } catch (e) {}
-  const i = Math.max(0, voces.findIndex((v) => v.name === guardada)); voz = voces[i] || null;
-  el.sel.innerHTML = voces.length ? '' : '<option>La de tu equipo</option>';
-  voces.forEach((v, k) => { const o = document.createElement('option'); o.value = k; o.textContent = v.name.replace(/^Microsoft |^Google /, '') + ' (' + v.lang + ')'; o.selected = k === i; el.sel.appendChild(o); });
+  voces = 'speechSynthesis' in window ? (speechSynthesis.getVoices() || []).filter((v) => /^es([-_]|$)/i.test(v.lang)).sort((a, b) => pts(b) - pts(a)) : [];
+  let g = ''; try { g = localStorage.getItem('vxVoz2') || ''; } catch (e) {}
+  if (g.indexOf('ia:') === 0 && (g === 'ia:ara' || g === 'ia:eve')) vozIA = g.slice(3);
+  else if (g.indexOf('nav:') === 0 && voces.length) { vozIA = ''; voz = voces.find((v) => v.name === g.slice(4)) || voces[0]; }
+  if (vozIA || !voz) voz = voz || voces[0] || null;
+  el.sel.innerHTML = '';
+  const pon1 = (val, txt, sel) => { const o = document.createElement('option'); o.value = val; o.textContent = txt; o.selected = sel; el.sel.appendChild(o); };
+  pon1('ia:ara', 'Ara (voz humana)', vozIA === 'ara'); pon1('ia:eve', 'Eve (voz humana)', vozIA === 'eve');
+  voces.forEach((v, k) => pon1('nav:' + k, 'Navegador: ' + v.name.replace(/^Microsoft |^Google /, '') + ' (' + v.lang + ')', !vozIA && v === voz));
 }
 function sub(quien, t) { el.sub.className = 'vx-sub ' + quien; el.sub.textContent = t.length > 260 ? t.slice(0, 257) + '…' : t; }
 function limpiar(t) {
@@ -179,11 +185,35 @@ function limpiar(t) {
     .replace(/(\d),(\d{3})(?!\d)/g, '$1$2').replace(/(\d)\s*x\s*(\d)/gi, '$1 por $2').replace(/24\/7/g, 'las 24 horas').replace(/\s=\s/g, ' es igual a ')
     .replace(/[*_#>`~"«»]/g, '').replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, '').replace(/\s+/g, ' ').trim();
 }
+function audioListo() {
+  if (!ctx) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return false; ctx = new A(); anal = ctx.createAnalyser(); anal.fftSize = 256; anal.smoothingTimeConstant = .72; anal.connect(ctx.destination); fbuf = new Uint8Array(anal.frequencyBinCount); }
+  if (ctx.state === 'suspended') ctx.resume();
+  return true;
+}
+/* pide el audio (el saludo ya viene grabado), lo hace sonar y avisa al terminar; false = no hubo audio */
+async function sonar(t, mi, alEmpezar) {
+  const r = t === SALUDO ? await fetch(new URL('./saludo-' + vozIA + '.mp3', import.meta.url))
+    : await fetch(VOZ, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ texto: limpiar(t), voz: vozIA }) });
+  if (!r.ok || !/audio/.test(r.headers.get('content-type') || '')) return false;
+  const datos = await r.arrayBuffer(), buf = await new Promise((ok, no) => ctx.decodeAudioData(datos, ok, no));
+  if (mi !== turno) return true;
+  alEmpezar();
+  return new Promise((ok) => { const f = fuente = ctx.createBufferSource(); f.buffer = buf; f.connect(anal); f.onended = () => { if (fuente === f) fuente = null; ok(true); }; f.start(); });
+}
 function decir(t, alFin) {
   const mi = ++turno; alFin = alFin || (() => {});
+  callar();
+  const hablando = () => { pon('habla', 'Valeria está hablando'); sub('v', t); };
+  if (vozIA && audioListo()) {
+    pon('conecta', 'Pensando…');
+    sonar(t, mi, hablando).then((ok) => { if (mi !== turno) return; if (ok) alFin(); else decirNavegador(t, alFin, mi); }, () => { if (mi === turno) decirNavegador(t, alFin, mi); });
+    return;
+  }
+  decirNavegador(t, alFin, mi);
+}
+function decirNavegador(t, alFin, mi) {
   pon('habla', 'Valeria está hablando'); sub('v', t);
   if (!('speechSynthesis' in window)) { setTimeout(() => { if (mi === turno) alFin(); }, 1200 + t.length * 55); return; }
-  speechSynthesis.cancel();
   const partes = limpiar(t).replace(/([.!?…:;])\s+/g, '$1\n').split('\n').filter(Boolean);
   let n = partes.length, hecho = false; if (!n) { alFin(); return; }
   const fin = () => { if (hecho || mi !== turno) return; hecho = true; clearTimeout(guarda); alFin(); };
@@ -192,7 +222,8 @@ function decir(t, alFin) {
     u.onend = u.onerror = () => { if (--n <= 0) fin(); }; return u; });
   cola.forEach((u) => speechSynthesis.speak(u));
 }
-function parar() { turno++; try { speechSynthesis.cancel(); } catch (e) {} if (rec) { const r = rec; rec = null; r.onend = null; try { r.abort(); } catch (e) {} } oyendo = false; }
+function callar() { if (fuente) { const f = fuente; fuente = null; f.onended = null; try { f.stop(); } catch (e) {} } try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch (e) {} }
+function parar() { turno++; callar(); if (rec) { const r = rec; rec = null; r.onend = null; try { r.abort(); } catch (e) {} } oyendo = false; }
 function escuchar() {
   if (!activa) return;
   if (!SR || sinMic) { pon('escucha', sinMic ? 'Sin permiso del micrófono: escribe tu pregunta' : 'Este navegador no deja escucharte: escribe tu pregunta'); return; }
@@ -232,7 +263,7 @@ function terminar(msg) {
 function colgar() { if (activa) terminar('Conversación terminada'); }
 function empezar(sinSaludo) {
   if (activa) return;
-  activa = true; hist = []; vacios = 0; sinMic = false; el.go.hidden = true; el.fin.hidden = false; el.pase.hidden = true; sub('v', '');
+  audioListo(); activa = true; hist = []; vacios = 0; sinMic = false; el.go.hidden = true; el.fin.hidden = false; el.pase.hidden = true; sub('v', '');
   clearTimeout(tope); tope = setTimeout(() => { if (!activa) return; parar(); mostrarWA({}); decir('Se nos acabó el tiempo de esta llamada. Te dejo el botón verde para seguir con Jason por WhatsApp.', () => terminar('')); }, 180000);
   if (sinSaludo === true) return;
   decir(SALUDO, escuchar);
